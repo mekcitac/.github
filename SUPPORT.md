@@ -1,3 +1,11 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/support-banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/support-banner-light.png">
+    <img alt="Mek - Podrška / Support" src="./assets/guidelines/support-banner-light.png" width="100%">
+  </picture>
+</div>
+
 # Podrška
 
 - Za greške otvori prijavu u odgovarajućem repozitorijumu ako je dostupan.

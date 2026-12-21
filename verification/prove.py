@@ -9,6 +9,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -62,6 +63,7 @@ OLD_EXAMPLES = re.compile(
     re.IGNORECASE,
 )
 DOC_SUFFIXES = {".md", ".yml", ".yaml"}
+COPY_CHECK_FILES = {Path("assets/generator/template.html")}
 YAML_SUFFIXES = {".yml", ".yaml"}
 TEMPLATES = Path(".github/ISSUE_TEMPLATE")
 EXPECTED_TEMPLATES = {
@@ -70,6 +72,21 @@ EXPECTED_TEMPLATES = {
     "documentation.yml",
     "config.yml",
 }
+EXPECTED_SOCIAL_PREVIEWS = {
+    Path("assets/social/mek.png"),
+    Path("assets/social/docs.png"),
+    Path("assets/social/mekcitac.rs.png"),
+    Path("assets/social/.github.png"),
+}
+GUIDELINE_DOCS = (
+    Path("CONTRIBUTING.md"),
+    Path("SECURITY.md"),
+    Path("SUPPORT.md"),
+    Path("CODE_OF_CONDUCT.md"),
+)
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+SOCIAL_PREVIEW_SIZE = (1280, 640)
+MAX_SOCIAL_PREVIEW_BYTES = 1_048_576
 COPY_VIOLATIONS = {
     "em or en dash": re.compile(r"[–—]"),
     "bare Serbian term for ID card": re.compile(r"\bkartic[a]\b", re.IGNORECASE),
@@ -100,7 +117,7 @@ def check_copy(files: list[Path]) -> tuple[list[str], int]:
         ):
             if OLD_EXAMPLES.search(line):
                 errors.append(f"old example data: {path}:{lineno}")
-            if path.suffix.lower() in DOC_SUFFIXES:
+            if path.suffix.lower() in DOC_SUFFIXES or path in COPY_CHECK_FILES:
                 for description, pattern in COPY_VIOLATIONS.items():
                     if pattern.search(line):
                         errors.append(f"{description}: {path}:{lineno}")
@@ -296,19 +313,58 @@ def check_render(files: list[Path]) -> tuple[list[str], int]:
         return errors, len(checked)
 
 
+def check_assets(files: list[Path]) -> tuple[list[str], int]:
+    """Validate social preview PNGs and guideline picture embeds."""
+    tracked = set(files)
+    errors = []
+    for path in sorted(EXPECTED_SOCIAL_PREVIEWS):
+        if path not in tracked:
+            errors.append(f"missing social preview: {path}")
+            continue
+        data = (REPO / path).read_bytes()
+        if len(data) < 24 or data[:8] != PNG_SIGNATURE or data[12:16] != b"IHDR":
+            errors.append(f"invalid PNG header: {path}")
+            continue
+        width, height = struct.unpack(">II", data[16:24])
+        if (width, height) != SOCIAL_PREVIEW_SIZE:
+            errors.append(
+                f"unexpected social preview dimensions for {path}: {width}x{height}"
+            )
+        if len(data) >= MAX_SOCIAL_PREVIEW_BYTES:
+            errors.append(
+                f"social preview exceeds 1 MiB limit: {path} ({len(data)} bytes)"
+            )
+    for doc in GUIDELINE_DOCS:
+        if doc not in tracked:
+            errors.append(f"missing guideline doc: {doc}")
+            continue
+        text = (REPO / doc).read_text(encoding="utf-8")
+        if "<picture>" not in text:
+            errors.append(f"missing <picture> embed: {doc}")
+        if "prefers-color-scheme: dark" not in text:
+            errors.append(f"missing dark color-scheme source: {doc}")
+        if "prefers-color-scheme: light" not in text:
+            errors.append(f"missing light color-scheme source: {doc}")
+        if not re.search(r'<img\b[^>]*\balt="[^"]+"', text):
+            errors.append(f"missing non-empty img alt text: {doc}")
+    return errors, len(EXPECTED_SOCIAL_PREVIEWS)
+
+
 def main() -> int:
     """Run the proof and record the same receipt fields as the host template."""
     files = tracked_files()
     copy_errors, text_count = check_copy(files)
     link_errors, link_count = check_markdown_links(files)
+    asset_errors, social_count = check_assets(files)
     render_errors, png_count = check_render(files)
     yaml_errors, yaml_count = check_yaml(files)
-    errors = copy_errors + link_errors + yaml_errors + render_errors
+    errors = copy_errors + link_errors + asset_errors + yaml_errors + render_errors
     counts = {
         "trackedTextFiles": text_count,
         "relativeLinks": link_count,
         "yamlFiles": yaml_count,
         "renderedPngs": png_count,
+        "socialPreviews": social_count,
     }
     RECEIPT.parent.mkdir(exist_ok=True, mode=0o700)
     RECEIPT.write_text(

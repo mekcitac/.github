@@ -1188,6 +1188,619 @@
       flex-wrap: wrap;
       justify-content: center;
     }
+
+    /* Guideline banners */
+    .guide-banner {
+      width: 1280px;
+      height: 220px;
+      clip-path: inset(0 round 20px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      gap: 36px;
+    }
+
+    .guide-left {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .guide-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .guide-brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .theme-dark .guide-brand {
+      color: var(--dark-ink);
+    }
+
+    .guide-file {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .theme-dark .guide-file {
+      color: var(--dark-ink-muted);
+    }
+
+    .guide-title {
+      margin: 0;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.04;
+      color: var(--ink);
+    }
+
+    .theme-dark .guide-title {
+      color: var(--dark-ink);
+    }
+
+    .guide-subtitle {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      color: var(--ink-soft);
+    }
+
+    .theme-dark .guide-subtitle {
+      color: var(--dark-ink-soft);
+    }
+
+    .guide-card {
+      position: relative;
+      z-index: 2;
+      width: 390px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .guide-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .theme-dark .guide-card-head {
+      color: var(--dark-ink);
+    }
+
+    .guide-card-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-chip-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .guide-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .guide-mono-box {
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: var(--light-surface-alt);
+      border: 1px solid var(--light-border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--iris-deep);
+    }
+
+    .theme-dark .guide-mono-box {
+      background: var(--dark-surface-alt);
+      border-color: var(--dark-border);
+      color: var(--dark-accent);
+    }
+
+    .guide-caption {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .theme-dark .guide-caption {
+      color: var(--dark-ink-muted);
+    }
+
+    .guide-surface-line {
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--light-surface-alt);
+      border: 1px solid var(--light-border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .theme-dark .guide-surface-line {
+      background: var(--dark-surface-alt);
+      border-color: var(--dark-border);
+      color: var(--dark-ink);
+    }
+
+    .guide-meta-ok {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mint-ink);
+    }
+
+    .theme-dark .guide-meta-ok {
+      color: var(--dark-mint);
+    }
+
+    .guide-meta-mono {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .theme-dark .guide-meta-mono {
+      color: var(--dark-ink-muted);
+    }
+
+    /* 3-step workflow strips */
+    .flow-strip {
+      width: 1280px;
+      height: 210px;
+      clip-path: inset(0 round 16px);
+      display: flex;
+      align-items: center;
+      padding: 26px 34px;
+    }
+
+    .flow-row {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .flow-card {
+      flex: 1;
+      height: 156px;
+      padding: 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .flow-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .flow-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--iris-soft);
+      color: var(--iris-deep);
+    }
+
+    .theme-dark .flow-step-badge {
+      background: var(--dark-accent-soft);
+      color: var(--dark-accent);
+    }
+
+    .flow-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .flow-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .theme-dark .flow-title {
+      color: var(--dark-ink);
+    }
+
+    .flow-desc {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink-soft);
+    }
+
+    .theme-dark .flow-desc {
+      color: var(--dark-ink-soft);
+    }
+
+    .flow-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--iris-deep);
+    }
+
+    .theme-dark .flow-meta {
+      color: var(--dark-accent);
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      flex-shrink: 0;
+      color: var(--iris);
+    }
+
+    .theme-dark .flow-arrow {
+      color: var(--dark-accent);
+    }
+
+    /* Repo social preview additions */
+    .social-repo-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--iris-deep);
+      margin-left: 2px;
+    }
+
+    .social-brand-repo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .social-brand-repo .social-brand-name {
+      font-size: 36px;
+    }
+
+    /* Docs social preview window */
+    .docs-window {
+      width: 100%;
+      height: 100%;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(12, 64, 118, 0.12);
+      box-shadow: 0 18px 36px -18px rgba(12, 46, 92, 0.24);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-body);
+    }
+
+    .docs-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 188px 1fr;
+      min-height: 0;
+    }
+
+    .docs-sidebar {
+      background: rgba(244, 246, 250, 0.92);
+      border-right: 1px solid rgba(12, 64, 118, 0.09);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .docs-nav-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      padding: 0 8px 10px;
+      border-bottom: 1px solid rgba(12, 64, 118, 0.08);
+      margin-bottom: 4px;
+    }
+
+    .docs-nav-item {
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .docs-nav-item.active {
+      background: var(--iris-soft);
+      color: var(--iris-deep);
+      font-weight: 700;
+    }
+
+    .docs-content {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .docs-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .docs-h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .docs-code-box {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--light-surface-alt);
+      border: 1px solid var(--light-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--iris-deep);
+    }
+
+    .docs-line {
+      height: 9px;
+      border-radius: 4px;
+      background: rgba(12, 64, 118, 0.09);
+    }
+
+    .docs-locale-row {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(12, 64, 118, 0.09);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Site social preview window */
+    .site-window {
+      width: 100%;
+      height: 100%;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(12, 64, 118, 0.12);
+      box-shadow: 0 18px 36px -18px rgba(12, 46, 92, 0.24);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-body);
+    }
+
+    .site-header {
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(12, 64, 118, 0.08);
+      background: rgba(250, 252, 255, 0.95);
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .site-langs {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .site-langs strong {
+      color: var(--iris-deep);
+    }
+
+    .site-hero {
+      flex: 1;
+      padding: 18px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background:
+        radial-gradient(60% 60% at 15% 15%, rgba(246, 204, 208, 0.34) 0%, transparent 70%),
+        radial-gradient(60% 60% at 85% 20%, rgba(196, 222, 249, 0.38) 0%, transparent 70%),
+        #FFFFFF;
+    }
+
+    .site-h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .site-chip-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .site-card-slot {
+      width: 344px;
+      height: 194px;
+      position: relative;
+      margin-top: 2px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .site-card-scale {
+      width: 344px;
+      transform: scale(0.86);
+      transform-origin: top center;
+      border-radius: 13px;
+      box-shadow:
+        0 20px 38px -16px rgba(12, 46, 92, 0.28),
+        0 4px 10px -2px rgba(12, 46, 92, 0.10);
+    }
+
+    /* Org social preview layout */
+    .org-social-stack {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .org-header-card {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .org-header-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .org-header-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .org-header-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .org-guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .org-guide-card {
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .org-guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .org-guide-file {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--iris-deep);
+    }
+
+    .org-guide-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .org-guide-desc {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      line-height: 1.35;
+    }
+
+    .org-guide-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--iris-deep);
+    }
+
+    /* Status-neutral app social preview center */
+    .mek-desktop-center {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .mek-sofra-hero {
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 26px 40px rgba(12, 46, 92, 0.24));
+    }
   </style>
 </head>
 <body>
@@ -1990,6 +2603,688 @@
         <span class="f-chip f-chip-mint">Bez analitike</span>
         <span class="f-chip">Otvoren kod</span>
         <span class="f-chip f-chip-gold">GLWT</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guideline Header Banners -->
+  <section class="artboard guide-banner mesh-light" data-artboard="guide-contributing-light">
+    <div class="kilim-corner"></div>
+    <div class="guide-left">
+      <div class="guide-eyebrow">
+        <svg class="sofra-squircle" width="44" height="44"><use href="#sofra-icon"/></svg>
+        <span class="guide-brand">Mek</span>
+        <span class="gold-dot"></span>
+        <span class="guide-file mono">CONTRIBUTING.md</span>
+      </div>
+      <h1 class="guide-title">Doprinos projektu</h1>
+      <p class="guide-subtitle">Kako doprineti / How to contribute</p>
+    </div>
+    <div class="f-card guide-card">
+      <div class="guide-card-head">
+        <span>Conventional commits</span>
+        <span class="gold-dot"></span>
+      </div>
+      <div class="guide-mono-box mono">feat: · fix: · docs: · refactor:</div>
+      <div class="guide-card-foot">
+        <span class="guide-meta-ok">Potpisan commit / Signed</span>
+        <span class="guide-meta-mono mono">sr · en · ru</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="artboard guide-banner mesh-dark theme-dark" data-artboard="guide-contributing-dark">
+    <div class="kilim-corner"></div>
+    <div class="guide-left">
+      <div class="guide-eyebrow">
+        <svg class="sofra-squircle" width="44" height="44"><use href="#sofra-icon"/></svg>
+        <span class="guide-brand">Mek</span>
+        <span class="gold-dot"></span>
+        <span class="guide-file mono">CONTRIBUTING.md</span>
+      </div>
+      <h1 class="guide-title">Doprinos projektu</h1>
+      <p class="guide-subtitle">Kako doprineti / How to contribute</p>
+    </div>
+    <div class="f-card guide-card">
+      <div class="guide-card-head">
+        <span>Conventional commits</span>
+        <span class="gold-dot"></span>
+      </div>
+      <div class="guide-mono-box mono">feat: · fix: · docs: · refactor:</div>
+      <div class="guide-card-foot">
+        <span class="guide-meta-ok">Potpisan commit / Signed</span>
+        <span class="guide-meta-mono mono">sr · en · ru</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="artboard guide-banner mesh-light" data-artboard="guide-security-light">
+    <div class="kilim-corner"></div>
+    <div class="guide-left">
+      <div class="guide-eyebrow">
+        <svg class="sofra-squircle" width="44" height="44"><use href="#sofra-icon"/></svg>
+        <span class="guide-brand">Mek</span>
+        <span class="gold-dot"></span>
+        <span class="guide-file mono">SECURITY.md</span>
+      </div>
+      <h1 class="guide-title">Bezbednosna politika</h1>
+      <p class="guide-subtitle">Privatna prijava propusta / Private vulnerability reporting</p>
+    </div>
+    <div class="f-card guide-card">
+      <div class="guide-card-head">
+        <span class="guide-card-head-left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--iris-deep)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span class="mono">[SECURITY]</span>
+        </span>
+        <span class="gold-dot"></span>
+      </div>
+      <div class="guide-mono-box mono">Report a vulnerability</div>
+      <div class="guide-card-foot">
+        <span class="guide-meta-ok">Privatno / Private</span>
+        <span class="guide-caption">Cilj: 7 dana / Aim: 7 days</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="artboard guide-banner mesh-dark theme-dark" data-artboard="guide-security-dark">
+    <div class="kilim-corner"></div>
+    <div class="guide-left">
+      <div class="guide-eyebrow">
+        <svg class="sofra-squircle" width="44" height="44"><use href="#sofra-icon"/></svg>
+        <span class="guide-brand">Mek</span>
+        <span class="gold-dot"></span>
+        <span class="guide-file mono">SECURITY.md</span>
+      </div>
+      <h1 class="guide-title">Bezbednosna politika</h1>
+      <p class="guide-subtitle">Privatna prijava propusta / Private vulnerability reporting</p>
+    </div>
+    <div class="f-card guide-card">
+      <div class="guide-card-head">
+        <span class="guide-card-head-left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--dark-accent)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span class="mono">[SECURITY]</span>
+        </span>
+        <span class="gold-dot"></span>
+      </div>
+      <div class="guide-mono-box mono">Report a vulnerability</div>
+      <div class="guide-card-foot">
+        <span class="guide-meta-ok">Privatno / Private</span>
+        <span class="guide-caption">Cilj: 7 dana / Aim: 7 days</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="artboard guide-banner mesh-light" data-artboard="guide-support-light">
+    <div class="kilim-corner"></div>
+    <div class="guide-left">
+      <div class="guide-eyebrow">
+        <svg class="sofra-squircle" width="44" height="44"><use href="#sofra-icon"/></svg>
+        <span class="guide-brand">Mek</span>
+        <span class="gold-dot"></span>
+        <span class="guide-file mono">SUPPORT.md</span>
+      </div>
+      <h1 class="guide-title">Podrška</h1>
+      <p class="guide-subtitle">Pomoć i prijava grešaka / Help and issue reporting</p>
+    </div>
+    <div class="f-card guide-card">
+      <div class="guide-card-head">
+        <span>Kanali podrške / Support channels</span>
+        <span class="gold-dot"></span>
+      </div>
+      <div class="guide-surface-line">Prijave / Issues · Pitanja / Help · <span class="mono">SECURITY.md</span></div>
+      <div class="guide-card-foot">
+        <span class="guide-meta-ok">Bez ličnih podataka / No real data</span>
+        <span class="guide-caption">Latest release</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="artboard guide-banner mesh-dark theme-dark" data-artboard="guide-support-dark">
+    <div class="kilim-corner"></div>
+    <div class="guide-left">
+      <div class="guide-eyebrow">
+        <svg class="sofra-squircle" width="44" height="44"><use href="#sofra-icon"/></svg>
+        <span class="guide-brand">Mek</span>
+        <span class="gold-dot"></span>
+        <span class="guide-file mono">SUPPORT.md</span>
+      </div>
+      <h1 class="guide-title">Podrška</h1>
+      <p class="guide-subtitle">Pomoć i prijava grešaka / Help and issue reporting</p>
+    </div>
+    <div class="f-card guide-card">
+      <div class="guide-card-head">
+        <span>Kanali podrške / Support channels</span>
+        <span class="gold-dot"></span>
+      </div>
+      <div class="guide-surface-line">Prijave / Issues · Pitanja / Help · <span class="mono">SECURITY.md</span></div>
+      <div class="guide-card-foot">
+        <span class="guide-meta-ok">Bez ličnih podataka / No real data</span>
+        <span class="guide-caption">Latest release</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="artboard guide-banner mesh-light" data-artboard="guide-coc-light">
+    <div class="kilim-corner"></div>
+    <div class="guide-left">
+      <div class="guide-eyebrow">
+        <svg class="sofra-squircle" width="44" height="44"><use href="#sofra-icon"/></svg>
+        <span class="guide-brand">Mek</span>
+        <span class="gold-dot"></span>
+        <span class="guide-file mono">CODE_OF_CONDUCT.md</span>
+      </div>
+      <h1 class="guide-title">Kodeks ponašanja</h1>
+      <p class="guide-subtitle">Standardi zajednice / Community standards</p>
+    </div>
+    <div class="f-card guide-card">
+      <div class="guide-card-head">
+        <span>Contributor Covenant 2.1</span>
+        <span class="gold-dot"></span>
+      </div>
+      <div class="guide-surface-line">Poštovanje · Bezbednost · Otvorenost</div>
+      <div class="guide-caption">Respect · Safety · Inclusion</div>
+    </div>
+  </section>
+
+  <section class="artboard guide-banner mesh-dark theme-dark" data-artboard="guide-coc-dark">
+    <div class="kilim-corner"></div>
+    <div class="guide-left">
+      <div class="guide-eyebrow">
+        <svg class="sofra-squircle" width="44" height="44"><use href="#sofra-icon"/></svg>
+        <span class="guide-brand">Mek</span>
+        <span class="gold-dot"></span>
+        <span class="guide-file mono">CODE_OF_CONDUCT.md</span>
+      </div>
+      <h1 class="guide-title">Kodeks ponašanja</h1>
+      <p class="guide-subtitle">Standardi zajednice / Community standards</p>
+    </div>
+    <div class="f-card guide-card">
+      <div class="guide-card-head">
+        <span>Contributor Covenant 2.1</span>
+        <span class="gold-dot"></span>
+      </div>
+      <div class="guide-surface-line">Poštovanje · Bezbednost · Otvorenost</div>
+      <div class="guide-caption">Respect · Safety · Inclusion</div>
+    </div>
+  </section>
+
+  <!-- 3-Step Workflow Strips -->
+  <section class="artboard flow-strip mesh-light" data-artboard="flow-contributing-org-light">
+    <div class="kilim-corner"></div>
+    <div class="flow-row">
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">01</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Prijave / Reports &amp; proposals</h2>
+          <p class="flow-desc">Proveri postojeće prijave · Opiši problem</p>
+        </div>
+        <span class="flow-meta mono">Samo izmišljeni podaci / Fictional data</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M2 8h22m-6-5 6 5-6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">02</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Potpisana izmena / Signed commit</h2>
+          <p class="flow-desc">Potpisan commit sa konvencionalnim prefiksom</p>
+        </div>
+        <span class="flow-meta mono">feat: · fix: · docs: · chore: · refactor:</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M2 8h22m-6-5 6 5-6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">03</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Pregled i PR / Review &amp; PR</h2>
+          <p class="flow-desc">Do v1: pregled održavaoca, pa commit na main</p>
+        </div>
+        <span class="flow-meta mono">Od v1: pull request · Kodeks ponašanja</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="artboard flow-strip mesh-dark theme-dark" data-artboard="flow-contributing-org-dark">
+    <div class="kilim-corner"></div>
+    <div class="flow-row">
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">01</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Prijave / Reports &amp; proposals</h2>
+          <p class="flow-desc">Proveri postojeće prijave · Opiši problem</p>
+        </div>
+        <span class="flow-meta mono">Samo izmišljeni podaci / Fictional data</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M2 8h22m-6-5 6 5-6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">02</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Potpisana izmena / Signed commit</h2>
+          <p class="flow-desc">Potpisan commit sa konvencionalnim prefiksom</p>
+        </div>
+        <span class="flow-meta mono">feat: · fix: · docs: · chore: · refactor:</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M2 8h22m-6-5 6 5-6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">03</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Pregled i PR / Review &amp; PR</h2>
+          <p class="flow-desc">Do v1: pregled održavaoca, pa commit na main</p>
+        </div>
+        <span class="flow-meta mono">Od v1: pull request · Kodeks ponašanja</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="artboard flow-strip mesh-light" data-artboard="flow-contributing-app-light">
+    <div class="kilim-corner"></div>
+    <div class="flow-row">
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">01</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Issue i podaci / Issue &amp; data</h2>
+          <p class="flow-desc">Issue za veće promene · Bez pravih podataka</p>
+        </div>
+        <span class="flow-meta mono">Jovana Jovanović · Synthetic APDU</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M2 8h22m-6-5 6 5-6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">02</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Potpisana izmena / Signed commit</h2>
+          <p class="flow-desc">Konvencionalan commit, make lint i make test</p>
+        </div>
+        <span class="flow-meta mono">feat: · fix: · docs: · Signed</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M2 8h22m-6-5 6 5-6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">03</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Pregled i mali PR / Review &amp; PR</h2>
+          <p class="flow-desc">Do v1: pregled održavaoca, pa commit na main</p>
+        </div>
+        <span class="flow-meta mono">Od v1: 1 PR = 1 promena / 1 change per PR</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="artboard flow-strip mesh-dark theme-dark" data-artboard="flow-contributing-app-dark">
+    <div class="kilim-corner"></div>
+    <div class="flow-row">
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">01</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Issue i podaci / Issue &amp; data</h2>
+          <p class="flow-desc">Issue za veće promene · Bez pravih podataka</p>
+        </div>
+        <span class="flow-meta mono">Jovana Jovanović · Synthetic APDU</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M2 8h22m-6-5 6 5-6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">02</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Potpisana izmena / Signed commit</h2>
+          <p class="flow-desc">Konvencionalan commit, make lint i make test</p>
+        </div>
+        <span class="flow-meta mono">feat: · fix: · docs: · Signed</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M2 8h22m-6-5 6 5-6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">03</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Pregled i mali PR / Review &amp; PR</h2>
+          <p class="flow-desc">Do v1: pregled održavaoca, pa commit na main</p>
+        </div>
+        <span class="flow-meta mono">Od v1: 1 PR = 1 promena / 1 change per PR</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="artboard flow-strip mesh-light" data-artboard="flow-security-light">
+    <div class="kilim-corner"></div>
+    <div class="flow-row">
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">01</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Privatna prijava / Report privately</h2>
+          <p class="flow-desc">Koristi Report a vulnerability na GitHub-u</p>
+        </div>
+        <span class="flow-meta mono">Fallback: [SECURITY] e-pošta / email</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M2 8h22m-6-5 6 5-6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">02</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Izmišljeni podaci / Fictional data</h2>
+          <p class="flow-desc">Verzija, posledice i koraci bez pravih podataka</p>
+        </div>
+        <span class="flow-meta mono">Najnovije izdanje / Latest release</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M2 8h22m-6-5 6 5-6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">03</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Cilj odgovora / Reply target</h2>
+          <p class="flow-desc">Cilj: odgovor u roku od 7 dana</p>
+        </div>
+        <span class="flow-meta mono">We aim to reply within 7 days</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="artboard flow-strip mesh-dark theme-dark" data-artboard="flow-security-dark">
+    <div class="kilim-corner"></div>
+    <div class="flow-row">
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">01</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Privatna prijava / Report privately</h2>
+          <p class="flow-desc">Koristi Report a vulnerability na GitHub-u</p>
+        </div>
+        <span class="flow-meta mono">Fallback: [SECURITY] e-pošta / email</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M2 8h22m-6-5 6 5-6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">02</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Izmišljeni podaci / Fictional data</h2>
+          <p class="flow-desc">Verzija, posledice i koraci bez pravih podataka</p>
+        </div>
+        <span class="flow-meta mono">Najnovije izdanje / Latest release</span>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg width="28" height="16" viewBox="0 0 28 16" fill="none"><path d="M2 8h22m-6-5 6 5-6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="f-card flow-card">
+        <div class="flow-card-head">
+          <span class="flow-step-badge mono">03</span>
+          <span class="gold-dot"></span>
+        </div>
+        <div class="flow-card-body">
+          <h2 class="flow-title">Cilj odgovora / Reply target</h2>
+          <p class="flow-desc">Cilj: odgovor u roku od 7 dana</p>
+        </div>
+        <span class="flow-meta mono">We aim to reply within 7 days</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Per-Repository Social Previews (1280x640, opaque corners, no clip-path) -->
+  <section class="artboard social-preview mesh-light" data-artboard="social-mek">
+    <div class="kilim-corner"></div>
+    <div class="social-left">
+      <div class="social-brand-repo">
+        <svg class="sofra-squircle" width="68" height="68"><use href="#sofra-icon"/></svg>
+        <span class="social-brand-name">Mek</span>
+        <span class="social-repo-label mono"><span class="gold-dot"></span>mekcitac/mek</span>
+      </div>
+      <h1 class="social-title">Lična karta i eUprava na Mac-u.</h1>
+      <p class="social-lead">Otvoren macOS čitač srpskih čip dokumenata. Rust jezgro, SwiftUI aplikacija i CryptoTokenKit ekstenzija.</p>
+      <div class="social-meta">
+        <span class="social-domain mono">mekcitac.rs</span>
+        <span class="social-slogan">Jer nije Čelik.</span>
+      </div>
+    </div>
+    <div class="desktop-frame">
+      <div class="mac-menubar">
+        <div class="mmb-left">
+          <span class="mmb-app">Finder</span>
+          <span>File</span>
+          <span>Edit</span>
+          <span>View</span>
+        </div>
+        <div class="mmb-right">
+          <span class="mmb-mek-active"><svg width="14" height="14"><use href="#mek-menubar-glyph"/></svg></span>
+          <span class="mono" style="font-size:10.5px">10:42</span>
+        </div>
+      </div>
+      <div class="mek-desktop-center">
+        <div class="kilim-corner"></div>
+        <svg class="mek-sofra-hero" width="290" height="232"><use href="#sofra-badge"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="artboard social-preview mesh-light" data-artboard="social-docs">
+    <div class="kilim-corner"></div>
+    <div class="social-left">
+      <div class="social-brand-repo">
+        <svg class="sofra-squircle" width="68" height="68"><use href="#sofra-icon"/></svg>
+        <span class="social-brand-name">Mek</span>
+        <span class="social-repo-label mono"><span class="gold-dot"></span>mekcitac/docs</span>
+      </div>
+      <h1 class="social-title">Dokumentacija za Mek.</h1>
+      <p class="social-lead">Korisnički vodiči, specifikacije pametnih dokumenata i uputstva za razvoj: srpski (latinica i ćirilica), engleski i ruski.</p>
+      <div class="social-meta">
+        <span class="social-domain mono">mekcitac.rs/docs</span>
+        <span class="social-slogan">Jer nije Čelik.</span>
+      </div>
+    </div>
+    <div class="desktop-frame">
+      <div class="desktop-body" style="padding:24px;">
+        <div class="docs-window">
+          <div class="eu-chrome">
+            <span class="eu-dots"><span></span><span></span><span></span></span>
+            <span class="eu-url mono">mekcitac.rs/docs</span>
+            <span style="width:30px"></span>
+          </div>
+          <div class="docs-layout">
+            <div class="docs-sidebar">
+              <div class="docs-nav-head">
+                <svg width="20" height="16"><use href="#sofra-badge"/></svg>
+                <span>Mek docs</span>
+              </div>
+              <div class="docs-nav-item">Uvod</div>
+              <div class="docs-nav-item">Instalacija</div>
+              <div class="docs-nav-item active">Čitanje lične karte</div>
+              <div class="docs-nav-item">Prijava na portale</div>
+              <div class="docs-nav-item">Potpisivanje</div>
+            </div>
+            <div class="docs-content">
+              <div class="docs-kicker"><span class="gold-dot"></span>Vodič · Korisnička dokumentacija</div>
+              <h2 class="docs-h1">Čitanje lične karte</h2>
+              <div class="docs-line" style="width:94%"></div>
+              <div class="docs-line" style="width:78%"></div>
+              <div class="docs-code-box mono">mek-card · USB CCID · PC/SC</div>
+              <div class="docs-line" style="width:88%"></div>
+              <div class="docs-line" style="width:66%"></div>
+              <div class="docs-line" style="width:74%"></div>
+              <div class="docs-locale-row">
+                <span class="docs-kicker mono">sr-Latn · sr-Cyrl · en · ru</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="artboard social-preview mesh-light" data-artboard="social-site">
+    <div class="kilim-corner"></div>
+    <div class="social-left">
+      <div class="social-brand-repo">
+        <svg class="sofra-squircle" width="68" height="68"><use href="#sofra-icon"/></svg>
+        <span class="social-brand-name">Mek</span>
+        <span class="social-repo-label mono"><span class="gold-dot"></span>mekcitac/mekcitac.rs</span>
+      </div>
+      <h1 class="social-title">Zvanični sajt projekta Mek.</h1>
+      <p class="social-lead" style="max-width:454px">Statički sajt bez praćenja i spoljašnjih zahteva: srpski (latinica i ćirilica), engleski i ruski.</p>
+      <div class="social-meta">
+        <span class="social-domain mono">mekcitac.rs</span>
+        <span class="social-slogan">Jer nije Čelik.</span>
+      </div>
+    </div>
+    <div class="desktop-frame">
+      <div class="desktop-body" style="padding:24px;">
+        <div class="site-window">
+          <div class="eu-chrome">
+            <span class="eu-dots"><span></span><span></span><span></span></span>
+            <span class="eu-url mono">mekcitac.rs</span>
+            <span style="width:30px"></span>
+          </div>
+          <div class="site-header">
+            <span class="site-logo">
+              <svg width="24" height="19"><use href="#sofra-badge"/></svg>
+              Mek
+            </span>
+            <span class="site-langs mono"><strong>sr-Latn</strong> · ћир · en · ru</span>
+          </div>
+          <div class="site-hero">
+            <h2 class="site-h1">Lična karta na Mac-u.</h2>
+            <div class="site-card-slot">
+              <div class="site-card-scale" data-inject-card></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="artboard social-preview mesh-light" data-artboard="social-org">
+    <div class="kilim-corner"></div>
+    <div class="social-left">
+      <div class="social-brand-repo">
+        <svg class="sofra-squircle" width="68" height="68"><use href="#sofra-icon"/></svg>
+        <span class="social-brand-name">Mek</span>
+        <span class="social-repo-label mono"><span class="gold-dot"></span>mekcitac/.github</span>
+      </div>
+      <h1 class="social-title">Zajednica i smernice.</h1>
+      <p class="social-lead">Profil organizacije, pravila doprinosa, bezbednosna politika, podrška i vizuelni identitet.</p>
+      <div class="social-meta">
+        <span class="social-domain mono">github.com/mekcitac</span>
+        <span class="social-slogan">Jer nije Čelik.</span>
+      </div>
+    </div>
+    <div class="desktop-frame">
+      <div class="desktop-body" style="padding:24px;">
+        <div class="org-social-stack">
+          <div class="f-card org-header-card">
+            <div class="org-header-left">
+              <svg width="42" height="34"><use href="#sofra-badge"/></svg>
+              <div>
+                <div class="org-header-title mono">github.com/mekcitac</div>
+                <div class="org-header-sub">Podrazumevane smernice i vizuelni identitet</div>
+              </div>
+            </div>
+            <span class="gold-dot"></span>
+          </div>
+          <div class="org-guide-grid">
+            <div class="f-card org-guide-card">
+              <div class="org-guide-head">
+                <span class="org-guide-file mono">CONTRIBUTING.md</span>
+                <span class="gold-dot"></span>
+              </div>
+              <div>
+                <div class="org-guide-title">Doprinos</div>
+                <div class="org-guide-desc">Pravila rada, testovi i sintetički podaci</div>
+              </div>
+              <div class="org-guide-meta mono">Potpisani commit-i</div>
+            </div>
+            <div class="f-card org-guide-card">
+              <div class="org-guide-head">
+                <span class="org-guide-file mono">SECURITY.md</span>
+                <span class="gold-dot"></span>
+              </div>
+              <div>
+                <div class="org-guide-title">Bezbednost</div>
+                <div class="org-guide-desc">Privatna prijava · cilj: odgovor do 7 dana</div>
+              </div>
+              <div class="org-guide-meta mono">Privatna prijava</div>
+            </div>
+            <div class="f-card org-guide-card">
+              <div class="org-guide-head">
+                <span class="org-guide-file mono">SUPPORT.md</span>
+                <span class="gold-dot"></span>
+              </div>
+              <div>
+                <div class="org-guide-title">Podrška</div>
+                <div class="org-guide-desc">E-pošta i smernice za otvaranje prijava</div>
+              </div>
+              <div class="org-guide-meta mono">Pomoć i prijave</div>
+            </div>
+            <div class="f-card org-guide-card">
+              <div class="org-guide-head">
+                <span class="org-guide-file mono">CODE_OF_CONDUCT.md</span>
+                <span class="gold-dot"></span>
+              </div>
+              <div>
+                <div class="org-guide-title">Kodeks</div>
+                <div class="org-guide-desc">Standardi i kultura otvorene zajednice</div>
+              </div>
+              <div class="org-guide-meta mono">Contributor Covenant 2.1</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>

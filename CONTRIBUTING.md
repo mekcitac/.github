@@ -1,3 +1,11 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/contributing-banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/contributing-banner-light.png">
+    <img alt="Mek - Doprinos projektu / How to contribute" src="./assets/guidelines/contributing-banner-light.png" width="100%">
+  </picture>
+</div>
+
 # Doprinos projektu Mek
 
 > **Privatnost:** Nikada ne objavljuj stvarne JMBG-ove, brojeve dokumenata, PIN-ove, sertifikate, fotografije ili skenove dokumenata, logove iz kojih nisu uklonjeni osetljivi podaci ili snimke ekrana portala sa pravim imenima. Ovo važi za prijave, pull request-ove, testove i priloge.
@@ -12,6 +20,12 @@
 U primerima i testovima koristi samo izmišljene podatke. Ako su potrebni ime i adresa, koristi Jovanu Jovanović (Karađorđeva 22, Novi Sad) ili Marka Markovića (Kisačka 36, Novi Sad).
 
 ## Tok rada
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/contributing-flow-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/contributing-flow-light.png">
+  <img alt="Tok doprinosa: 1. Za greške najpre potraži postojeću prijavu, za predloge opiši problem, koristi samo izmišljene podatke, 2. Potpisan konvencionalan commit (feat:, fix:, docs:, chore:, refactor:), 3. Do v1 održavaoci pregledaju izmene, pa ih commituju direktno na main, od v1 spoljni saradnici šalju pull request, uz poštovanje kodeksa ponašanja / Contribution workflow: 1. Check for an existing issue first for bugs, describe the problem for features, use fictional data only, 2. Signed conventional commit, 3. Until v1 maintainers review changes and then commit them directly to main, from v1 outside contributors submit pull requests, following the Code of Conduct" src="./assets/guidelines/contributing-flow-light.png" width="100%">
+</picture>
 
 Do verzije v1 repozitorijumi aplikacije su privatni. Održavaoci pregledaju izmene pre nego što ih upišu direktno na `main`. Od verzije v1 spoljni saradnici šalju izmene kroz pull request.
 

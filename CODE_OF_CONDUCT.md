@@ -1,3 +1,11 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/code-of-conduct-banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/code-of-conduct-banner-light.png">
+    <img alt="Mek - Kodeks ponašanja / Code of Conduct" src="./assets/guidelines/code-of-conduct-banner-light.png" width="100%">
+  </picture>
+</div>
+
 # Kodeks ponašanja Contributor Covenant
 
 *Nezvaničan prevod na srpski (latinica). U slučaju razlike merodavna je engleska verzija ispod.*
