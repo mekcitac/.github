@@ -1,0 +1,31 @@
+name: Dokumentacija / Documentation
+description: Predloži ispravku dokumentacije ili prevoda. / Suggest a docs or translation fix.
+labels: ["documentation"]
+body:
+  - type: checkboxes
+    id: privacy-confirm
+    attributes:
+      label: Privatnost / Privacy
+      description: |
+        Nikada ne objavljuj stvarne JMBG-ove, brojeve dokumenata, PIN-ove, sertifikate, fotografije ili skenove dokumenata, logove iz kojih nisu uklonjeni osetljivi podaci ili snimke ekrana portala sa pravim imenima.
+
+        Never post real JMBGs, document numbers, PINs, certificates, photos or scans of documents, unredacted logs, or portal screenshots with real names.
+      options:
+        - label: Proverio/la sam da su ovi podaci izostavljeni. / I checked that none of this data is included.
+          required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Stranica ili datoteka / Page or file
+      description: Navedi putanju ili link i odeljak ako postoji. / Give the path or link and section if relevant.
+    validations:
+      required: true
+
+  - type: textarea
+    id: change
+    attributes:
+      label: Predložena izmena / Suggested change
+      description: Opiši šta treba izmeniti i navedi jezik ako je bitan. / Describe what should change and give the language if relevant.
+    validations:
+      required: true

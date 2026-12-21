@@ -1,0 +1,37 @@
+name: Prijava greške / Bug report
+description: Prijavi šta ne radi kako treba. / Report something that is broken.
+labels: ["bug"]
+body:
+  - type: checkboxes
+    id: privacy-confirm
+    attributes:
+      label: Privatnost / Privacy
+      description: |
+        Nikada ne objavljuj stvarne JMBG-ove, brojeve dokumenata, PIN-ove, sertifikate, fotografije ili skenove dokumenata, logove iz kojih nisu uklonjeni osetljivi podaci ili snimke ekrana portala sa pravim imenima.
+
+        Never post real JMBGs, document numbers, PINs, certificates, photos or scans of documents, unredacted logs, or portal screenshots with real names.
+      options:
+        - label: Proverio/la sam da su ovi podaci izostavljeni. / I checked that none of this data is included.
+          required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Šta se dogodilo / What happened
+      description: Opiši očekivano i stvarno ponašanje. / Describe the expected and actual behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Koraci za ponavljanje greške / Steps to reproduce
+      description: Navedi stranicu ili komandu ako je bitna. / Include the page or command if relevant.
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Verzija i okruženje / Version and environment
+      description: Navedi verziju, pregledač ili operativni sistem ako su bitni. / Include any relevant version, browser, or operating system.

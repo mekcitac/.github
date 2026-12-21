@@ -1,0 +1,31 @@
+name: Predlog poboljšanja / Feature request
+description: Predloži novu mogućnost ili poboljšanje. / Suggest a feature or improvement.
+labels: ["enhancement"]
+body:
+  - type: checkboxes
+    id: privacy-confirm
+    attributes:
+      label: Privatnost / Privacy
+      description: |
+        Nikada ne objavljuj stvarne JMBG-ove, brojeve dokumenata, PIN-ove, sertifikate, fotografije ili skenove dokumenata, logove iz kojih nisu uklonjeni osetljivi podaci ili snimke ekrana portala sa pravim imenima.
+
+        Never post real JMBGs, document numbers, PINs, certificates, photos or scans of documents, unredacted logs, or portal screenshots with real names.
+      options:
+        - label: Proverio/la sam da su ovi podaci izostavljeni. / I checked that none of this data is included.
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Problem
+      description: Šta želiš da uradiš i šta te sprečava? / What are you trying to do and what gets in the way?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Predlog / Proposal
+      description: Opiši željeni rezultat i daj kratak primer upotrebe. / Describe the desired result and give a short use case.
+    validations:
+      required: true
