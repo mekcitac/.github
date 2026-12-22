@@ -89,6 +89,7 @@ SOCIAL_PREVIEW_SIZE = (1280, 640)
 MAX_SOCIAL_PREVIEW_BYTES = 1_048_576
 COPY_VIOLATIONS = {
     "em or en dash": re.compile(r"[–—]"),
+    "spaced hyphen": re.compile(r"(?<=\S) - (?=\S)"),
     "bare Serbian term for ID card": re.compile(r"\bkartic[a]\b", re.IGNORECASE),
     "launch teaser": re.compile(r"\b(?:uskoro|coming soon)\b", re.IGNORECASE),
 }
@@ -112,15 +113,35 @@ def check_copy(files: list[Path]) -> tuple[list[str], int]:
         if b"\0" in data:
             continue
         count += 1
+        check_doc_copy = path.suffix.lower() in DOC_SUFFIXES or path in COPY_CHECK_FILES
+        fence = ""
         for lineno, line in enumerate(
             data.decode("utf-8", errors="replace").splitlines(), 1
         ):
             if OLD_EXAMPLES.search(line):
                 errors.append(f"old example data: {path}:{lineno}")
-            if path.suffix.lower() in DOC_SUFFIXES or path in COPY_CHECK_FILES:
-                for description, pattern in COPY_VIOLATIONS.items():
-                    if pattern.search(line):
-                        errors.append(f"{description}: {path}:{lineno}")
+            if not check_doc_copy:
+                continue
+            match = FENCE.match(line)
+            if match:
+                marker = match[1]
+                if not fence:
+                    fence = marker
+                elif marker.startswith(fence) and not line[match.end() :].strip():
+                    fence = ""
+                continue
+            if fence or (
+                path.suffix.lower() == ".md"
+                and line.startswith(("    ", "\t"))
+                and not line.lstrip().startswith("<")
+            ):
+                continue
+            visible = re.sub(r"`+[^`]*`+", "", line)
+            visible = HTML_LINK.sub(r'\1=""', visible)
+            visible = LINK.sub("]()", visible)
+            for description, pattern in COPY_VIOLATIONS.items():
+                if pattern.search(visible):
+                    errors.append(f"{description}: {path}:{lineno}")
     return errors, count
 
 

@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/code-of-conduct-banner-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/code-of-conduct-banner-light.png">
-    <img alt="Mek - Kodeks ponašanja / Code of Conduct" src="./assets/guidelines/code-of-conduct-banner-light.png" width="100%">
+    <img alt="Mek: Kodeks ponašanja / Code of Conduct" src="./assets/guidelines/code-of-conduct-banner-light.png" width="100%">
   </picture>
 </div>
 

@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/contributing-banner-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/contributing-banner-light.png">
-    <img alt="Mek - Doprinos projektu / How to contribute" src="./assets/guidelines/contributing-banner-light.png" width="100%">
+    <img alt="Mek: Doprinos projektu / How to contribute" src="./assets/guidelines/contributing-banner-light.png" width="100%">
   </picture>
 </div>
 

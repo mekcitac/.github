@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/security-banner-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/security-banner-light.png">
-    <img alt="Mek - Bezbednosna politika / Security policy" src="./assets/guidelines/security-banner-light.png" width="100%">
+    <img alt="Mek: Bezbednosna politika / Security policy" src="./assets/guidelines/security-banner-light.png" width="100%">
   </picture>
 </div>
 
