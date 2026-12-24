@@ -7,26 +7,25 @@ body:
     attributes:
       label: Privatnost / Privacy
       description: |
-        Nikada ne objavljuj stvarne JMBG-ove, brojeve dokumenata, PIN-ove, sertifikate, fotografije ili skenove dokumenata, logove iz kojih nisu uklonjeni osetljivi podaci ili snimke ekrana portala sa pravim imenima.
+        Koristi samo izmišljene podatke. Izostavi stvarne podatke sa dokumenta, PIN, sertifikate, fotografije dokumenata, snimke ekrana sa ličnim podacima i logove sa osetljivim podacima.
 
-        Never post real JMBGs, document numbers, PINs, certificates, photos or scans of documents, unredacted logs, or portal screenshots with real names.
+        Use fictional data only. Omit real document data, PINs, certificates, document photos, screenshots with personal data, and logs with sensitive data.
       options:
-        - label: Proverio/la sam da su ovi podaci izostavljeni. / I checked that none of this data is included.
+        - label: Potvrđujem da je prijava bez ovih podataka. / I confirm the report omits this data.
           required: true
-
   - type: textarea
     id: behavior
     attributes:
       label: Šta se dogodilo / What happened
-      description: Opiši očekivano i stvarno ponašanje. / Describe the expected and actual behavior.
+      description: "Opiši očekivano i stvarno ponašanje. / Describe what you expected and what happened."
     validations:
       required: true
 
   - type: textarea
     id: steps
     attributes:
-      label: Koraci za ponavljanje greške / Steps to reproduce
-      description: Navedi stranicu ili komandu ako je bitna. / Include the page or command if relevant.
+      label: Kako da ponovimo problem / Steps to reproduce
+      description: "Navedi kratke korake. / List the shortest steps."
     validations:
       required: true
 
@@ -34,4 +33,4 @@ body:
     id: environment
     attributes:
       label: Verzija i okruženje / Version and environment
-      description: Navedi verziju, pregledač ili operativni sistem ako su bitni. / Include any relevant version, browser, or operating system.
+      description: "Navedi bitnu verziju, pregledač ili operativni sistem. / Include any relevant version, browser, or operating system."

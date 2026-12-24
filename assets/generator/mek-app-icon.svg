@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">Mek Sofra Plate app icon</title>
+  <desc>Seven-pad brushed gold smart-card contact plate inside a deep navy cavity, whose stepped isolation channels trace the Pirot kilim sofra diamond motif on a pink-pearl-blue pastel macOS squircle.</desc>
+  <defs>
+    <path id="tile" d="M296 100H728C836.25 100 924 187.75 924 296V728C924 836.25 836.25 924 728 924H296C187.75 924 100 836.25 100 728V296C100 187.75 187.75 100 296 100Z"/>
+    <path id="sides" d="M22 18H49V24H40V35H31V46H6V34A16 16 0 0 1 22 18ZM6 51H22V69H6ZM6 74H31V85H40V96H49V102H22A16 16 0 0 1 6 86ZM71 18H98A16 16 0 0 1 114 34V46H89V35H80V24H71ZM98 51H114V69H98ZM89 74H114V86A16 16 0 0 1 98 102H71V96H80V85H89Z"/>
+    <path id="center" fill-rule="evenodd" d="M54 18H66V29H75V40H84V51H93V69H84V80H75V91H66V102H54V91H45V80H36V69H27V51H36V40H45V29H54ZM57 46H63V51H68V56H73V64H68V69H63V74H57V69H52V64H47V56H52V51H57Z"/>
+    <clipPath id="tile-cut"><use xlink:href="#tile"/></clipPath>
+    <clipPath id="pads-cut">
+      <use xlink:href="#sides"/>
+      <use xlink:href="#center" clip-rule="evenodd"/>
+    </clipPath>
+
+    <linearGradient id="porcelain" x1="150" y1="133" x2="874" y2="891" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7D4D8"/>
+      <stop offset="0.48" stop-color="#FAFCFF"/>
+      <stop offset="0.76" stop-color="#FAF0D4"/>
+      <stop offset="1" stop-color="#C3DCF6"/>
+    </linearGradient>
+    <radialGradient id="wash-pink" cx="215" cy="199" r="544" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7D4D8" stop-opacity="0.88"/>
+      <stop offset="1" stop-color="#F7D4D8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wash-cream" cx="232" cy="825" r="527" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FAF0D4" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#FAF0D4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wash-blue" cx="842" cy="809" r="527" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C3DCF6" stop-opacity="0.90"/>
+      <stop offset="1" stop-color="#C3DCF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wash-sky" cx="825" cy="215" r="478" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D5E6FB" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#D5E6FB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dome-glaze" cx="330" cy="174" r="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.76"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tile-rim" x1="215" y1="100" x2="809" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="0.38" stop-color="#F2F6FC" stop-opacity="0.82"/>
+      <stop offset="0.68" stop-color="#B5CBE2" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#7E9EC2" stop-opacity="0.86"/>
+    </linearGradient>
+
+    <linearGradient id="seat-outer" x1="16" y1="14.8" x2="104" y2="105.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22497A"/>
+      <stop offset="0.45" stop-color="#112E54"/>
+      <stop offset="1" stop-color="#0A1E3A"/>
+    </linearGradient>
+    <linearGradient id="seat-cavity" x1="26" y1="15.6" x2="94" y2="104.4" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1E38"/>
+      <stop offset="0.55" stop-color="#112B4E"/>
+      <stop offset="1" stop-color="#1A3B66"/>
+    </linearGradient>
+    <linearGradient id="seat-lip" x1="8" y1="16" x2="112" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#071326" stop-opacity="0.78"/>
+      <stop offset="0.48" stop-color="#1E416E" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#D9B7BE" stop-opacity="0.56"/>
+    </linearGradient>
+    <linearGradient id="relief-wall" x1="20" y1="18" x2="100" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6B4D18"/>
+      <stop offset="0.5" stop-color="#48361B"/>
+      <stop offset="1" stop-color="#222E44"/>
+    </linearGradient>
+    <linearGradient id="gold-sides" x1="8" y1="16" x2="112" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF5D4"/>
+      <stop offset="0.24" stop-color="#F7D574"/>
+      <stop offset="0.50" stop-color="#EDB92E"/>
+      <stop offset="0.72" stop-color="#C9921A"/>
+      <stop offset="0.89" stop-color="#ECC044"/>
+      <stop offset="1" stop-color="#D49E1A"/>
+    </linearGradient>
+    <linearGradient id="gold-center" x1="32" y1="16" x2="90" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF9E3"/>
+      <stop offset="0.28" stop-color="#F9DD86"/>
+      <stop offset="0.52" stop-color="#F0C142"/>
+      <stop offset="0.76" stop-color="#D19A1E"/>
+      <stop offset="1" stop-color="#F2C854"/>
+    </linearGradient>
+    <linearGradient id="chamfer" x1="10" y1="16" x2="110" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFDF2" stop-opacity="0.92"/>
+      <stop offset="0.45" stop-color="#FAE08C" stop-opacity="0.56"/>
+      <stop offset="0.78" stop-color="#8C6314" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#F5D376" stop-opacity="0.64"/>
+    </linearGradient>
+    <radialGradient id="spec-dome" cx="44" cy="36" r="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFBE8" stop-opacity="0.52"/>
+      <stop offset="1" stop-color="#FFFBE8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="center-sheen" cx="52" cy="43" r="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF9E6" stop-opacity="0.32"/>
+      <stop offset="0.65" stop-color="#FDE8A4" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#FFF9E6" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="small-tile-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7D4D8"/>
+      <stop offset="0.48" stop-color="#FAFCFF"/>
+      <stop offset="1" stop-color="#C3DCF6"/>
+    </linearGradient>
+    <linearGradient id="small-pad-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF3C4"/>
+      <stop offset="0.5" stop-color="#F2C850"/>
+      <stop offset="1" stop-color="#D49A1C"/>
+    </linearGradient>
+
+    <filter id="tile-shadow" x="60" y="70" width="904" height="904" filterUnits="userSpaceOnUse">
+      <feOffset dy="13"/>
+      <feGaussianBlur stdDeviation="16"/>
+      <feColorMatrix values="0 0 0 0 0.06  0 0 0 0 0.16  0 0 0 0 0.30  0 0 0 0.22 0"/>
+    </filter>
+    <filter id="seat-shadow" x="-10" y="2" width="140" height="118" filterUnits="userSpaceOnUse">
+      <feOffset dy="2.8"/>
+      <feGaussianBlur stdDeviation="3.8"/>
+      <feColorMatrix values="0 0 0 0 0.04  0 0 0 0 0.12  0 0 0 0 0.24  0 0 0 0.30 0"/>
+    </filter>
+    <filter id="pad-ao" x="0" y="10" width="120" height="100" filterUnits="userSpaceOnUse">
+      <feOffset dx="0.22" dy="1.25"/>
+      <feGaussianBlur stdDeviation="1.15"/>
+      <feColorMatrix values="0 0 0 0 0.02  0 0 0 0 0.07  0 0 0 0 0.14  0 0 0 0.78 0"/>
+    </filter>
+  </defs>
+
+  <g id="tile-layer">
+    <use xlink:href="#tile" filter="url(#tile-shadow)" fill="#0F2A4D"/>
+    <use xlink:href="#tile" fill="url(#porcelain)"/>
+    <g clip-path="url(#tile-cut)">
+      <rect x="100" y="100" width="824" height="824" fill="url(#wash-pink)"/>
+      <rect x="100" y="100" width="824" height="824" fill="url(#wash-cream)"/>
+      <rect x="100" y="100" width="824" height="824" fill="url(#wash-blue)"/>
+      <rect x="100" y="100" width="824" height="824" fill="url(#wash-sky)"/>
+      <rect x="100" y="100" width="824" height="824" fill="url(#dome-glaze)"/>
+      <use xlink:href="#tile" fill="none" stroke="url(#tile-rim)" stroke-width="14"/>
+    </g>
+  </g>
+
+  <g id="module-seat" transform="translate(161 161) scale(5.85)">
+    <rect x="2.8" y="14.8" width="114.4" height="90.4" rx="19.2" filter="url(#seat-shadow)" fill="#0A1E3A"/>
+    <rect x="2.8" y="14.8" width="114.4" height="90.4" rx="19.2" fill="url(#seat-outer)"/>
+    <rect x="3.6" y="15.6" width="112.8" height="88.8" rx="18.4" fill="url(#seat-cavity)" stroke="url(#seat-lip)" stroke-width="0.85"/>
+  </g>
+
+  <g id="module-pads" transform="translate(161 161) scale(5.85)" stroke-linejoin="round">
+    <g filter="url(#pad-ao)">
+      <use xlink:href="#sides" fill="#061224"/>
+      <use xlink:href="#center" fill="#061224"/>
+    </g>
+    <g transform="translate(0 0.92)">
+      <use xlink:href="#sides" fill="url(#relief-wall)"/>
+      <use xlink:href="#center" fill="url(#relief-wall)"/>
+    </g>
+    <use xlink:href="#sides" fill="url(#gold-sides)"/>
+    <use xlink:href="#center" fill="url(#gold-center)"/>
+    <g clip-path="url(#pads-cut)">
+      <rect x="5" y="17" width="110" height="86" fill="url(#spec-dome)"/>
+      <rect x="27" y="18" width="66" height="84" fill="url(#center-sheen)"/>
+    </g>
+    <use xlink:href="#sides" fill="none" stroke="url(#chamfer)" stroke-width="0.56"/>
+    <use xlink:href="#center" fill="none" stroke="url(#chamfer)" stroke-width="0.56"/>
+  </g>
+
+  <g id="small-16" data-grid="16" display="none">
+    <rect id="s16-tile" x="1" y="1" width="14" height="14" rx="3" fill="url(#small-tile-bg)"/>
+    <rect id="s16-rim" x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="none" stroke="#7E9EC2" stroke-width="0.8"/>
+    <rect id="s16-seat" x="2" y="3" width="12" height="10" rx="2" fill="#0F2A4D"/>
+    <path id="s16-pads" fill="url(#small-pad-gold)" fill-rule="evenodd" d="M4 4H6V5H3V6H3A1 1 0 0 1 4 4ZM3 7H5V9H3ZM3 10H6V12H4A1 1 0 0 1 3 11ZM10 4H12A1 1 0 0 1 13 5V6H10ZM11 7H13V9H11ZM10 10H13V11A1 1 0 0 1 12 12H10ZM7 4H9V6H10V10H9V12H7V10H6V6H7ZM7 7H9V9H7Z"/>
+  </g>
+
+  <g id="small-32" data-grid="32" display="none">
+    <rect id="s32-tile" x="2" y="2" width="28" height="28" rx="6.5" fill="url(#small-tile-bg)"/>
+    <rect id="s32-rim" x="2.5" y="2.5" width="27" height="27" rx="6" fill="none" stroke="#7E9EC2" stroke-width="1"/>
+    <rect id="s32-seat" x="4" y="6" width="24" height="20" rx="4.5" fill="#0F2A4D"/>
+    <path id="s32-pads" fill="url(#small-pad-gold)" fill-rule="evenodd" d="M8.5 7.5H13V9.5H10.5V11.5H8.5V13.5H5.5V10.5A3 3 0 0 1 8.5 7.5ZM5.5 14.5H9V17.5H5.5ZM5.5 18.5H8.5V20.5H10.5V22.5H13V24.5H8.5A3 3 0 0 1 5.5 21.5ZM19 7.5H23.5A3 3 0 0 1 26.5 10.5V13.5H23.5V11.5H21.5V9.5H19ZM23 14.5H26.5V17.5H23ZM23.5 18.5H26.5V21.5A3 3 0 0 1 23.5 24.5H19V22.5H21.5V20.5H23.5ZM14.5 7.5H17.5V10.5H19.5V12.5H21.5V14.5H22V17.5H21.5V19.5H19.5V21.5H17.5V24.5H14.5V21.5H12.5V19.5H10.5V17.5H10V14.5H10.5V12.5H12.5V10.5H14.5ZM15 14H17V15H18V17H17V18H15V17H14V15H15Z"/>
+  </g>
+</svg>

@@ -1,19 +1,11 @@
-## Sažetak / Summary
+## Izmena / Change
 
-<!-- Ukratko opiši izmenu i zašto je potrebna. / Briefly describe the change and why it is needed. -->
+<!-- Opiši izmenu, razlog i povezanu prijavu ako postoji. / Describe the change, its purpose, and any related issue. -->
 
-## Povezana prijava / Linked issue
+## Provere / Checks
 
-<!-- Navedi broj ili link. Ako izmena zatvara prijavu, koristi Closes #broj. / Give the number or link. If the change closes an issue, use Closes #number. -->
+<!-- Navedi pokrenute provere i rezultat. / List the checks run and the result. -->
 
-## Vrsta izmene / Type of change
-
-<!-- Funkcija, ispravka, dokumentacija, održavanje ili refaktorisanje. / Feature, fix, docs, maintenance, or refactor. -->
-
-## Provera / Checklist
-
-- [ ] Pokrenuo/la sam odgovarajuće testove i naveo/la rezultate. / I ran the relevant tests and noted the results.
-- [ ] Ažurirao/la sam dokumentaciju gde je potrebno. / I updated the docs where needed.
-- [ ] Ažurirao/la sam i srpski i engleski tekst gde je potrebno. / I updated both Serbian and English copy where needed.
-- [ ] Izmene i prilozi ne sadrže stvarne lične podatke. / The changes and attachments contain no real personal data.
-- [ ] Naslov koristi prefiks `feat:`, `fix:`, `docs:`, `chore:` ili `refactor:`. / The title uses a Conventional Commit prefix.
+- [ ] Ažurirao/la sam srpski i engleski tekst gde je potrebno. / I updated Serbian and English text where relevant.
+- [ ] Primeri i prilozi koriste samo izmišljene podatke, bez stvarnih podataka sa dokumenta, PIN-a ili snimaka ekrana sa ličnim podacima. / Examples and attachments use fictional data only, with no real document data, PINs, or screenshots with personal data.
+- [ ] Naslov je u konvencionalnom formatu, na primer `fix:` ili `docs:`. / The title uses a Conventional Commit prefix such as `fix:` or `docs:`.

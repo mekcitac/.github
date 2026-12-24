@@ -1,57 +1,43 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/contributing-banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/contributing-banner-light.png">
-    <img alt="Mek: Doprinos projektu / How to contribute" src="./assets/guidelines/contributing-banner-light.png" width="100%">
-  </picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/contributing-banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/contributing-banner-light.png">
+  <img src="./assets/guidelines/contributing-banner-light.png" alt="Mek, pirotski motiv / Mek, a Pirot pattern" width="830">
+</picture>
 </div>
 
 # Doprinos projektu Mek
 
-> **Privatnost:** Nikada ne objavljuj stvarne JMBG-ove, brojeve dokumenata, PIN-ove, sertifikate, fotografije ili skenove dokumenata, logove iz kojih nisu uklonjeni osetljivi podaci ili snimke ekrana portala sa pravim imenima. Ovo važi za prijave, pull request-ove, testove i priloge.
+Ako je repozitorijum dostupan, potraži postojeću prijavu. Za grešku navedi šta se dogodilo, kako da se ponovi i verziju. Za predlog objasni šta želiš da uradiš. Za izmenu u dokumentaciji navedi stranicu i jezik.
 
-## Prijave i predlozi
-
-- **Greške:** Najpre potraži postojeću prijavu u odgovarajućem repozitorijumu. Navedi korake za ponavljanje greške, očekivano i stvarno ponašanje, kao i verziju ili okruženje ako su bitni.
-- **Funkcije:** Opiši problem koji želiš da rešiš i daj kratak primer upotrebe.
-- **Dokumentacija i prevodi:** Navedi stranicu, odeljak i jezik. Ažuriraj srpsku i englesku verziju kada postoje. Jezici projekta su srpski na latinici (`sr-Latn`), srpski na ćirilici (`sr-Cyrl`), engleski (`en`) i ruski (`ru`).
-- **Bezbednost:** Propuste prijavi privatno prema [bezbednosnoj politici](SECURITY.md). Za pitanja piši na kontakt@mekcitac.rs.
-
-U primerima i testovima koristi samo izmišljene podatke. Ako su potrebni ime i adresa, koristi Jovanu Jovanović (Karađorđeva 22, Novi Sad) ili Marka Markovića (Kisačka 36, Novi Sad).
-
-## Tok rada
-
+<div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/contributing-flow-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/contributing-flow-light.png">
-  <img alt="Tok doprinosa: 1. Za greške najpre potraži postojeću prijavu, za predloge opiši problem, koristi samo izmišljene podatke, 2. Potpisan konvencionalan commit (feat:, fix:, docs:, chore:, refactor:), 3. Do v1 održavaoci pregledaju izmene, pa ih commituju direktno na main, od v1 spoljni saradnici šalju pull request, uz poštovanje kodeksa ponašanja / Contribution workflow: 1. Check for an existing issue first for bugs, describe the problem for features, use fictional data only, 2. Signed conventional commit, 3. Until v1 maintainers review changes and then commit them directly to main, from v1 outside contributors submit pull requests, following the Code of Conduct" src="./assets/guidelines/contributing-flow-light.png" width="100%">
+  <img src="./assets/guidelines/contributing-flow-light.png" alt="Predlog, provere, pa pull request" width="800">
 </picture>
+</div>
 
-Do verzije v1 repozitorijumi aplikacije su privatni. Održavaoci pregledaju izmene pre nego što ih upišu direktno na `main`. Od verzije v1 spoljni saradnici šalju izmene kroz pull request.
+Pošalji mali pull request sa jednom izmenom. Navedi provere i rezultate, ažuriraj oba jezika kada postoje i koristi konvencionalni naslov, na primer `docs: ...`. U aplikaciji su podržana četiri jezika i pisma (`sr-Latn`, `sr-Cyrl`, `en`, `ru`).
 
-Potpiši svaki commit i koristi prefiks `feat:`, `fix:`, `docs:`, `chore:` ili `refactor:`. U kodu piši samo dokumentacione komentare uz funkcije. Poštuj [kodeks ponašanja](CODE_OF_CONDUCT.md).
+U prijavama, testovima i snimcima koristi samo izmišljene podatke. Za primer uzmi Jovanu Jovanović, Karađorđeva 22, Novi Sad. Primer JMBG-a mora da padne na proveri kontrolne cifre (mod 11). Izostavi stvarne podatke sa dokumenta, PIN, fotografije dokumenata, sertifikate, lične podatke na snimcima ekrana i logove sa osetljivim podacima.
 
-Mek je besplatan softver koji održava jedan volonter. Objavljen je pod licencom GLWT, bez garancije.
+Propuste prijavi privatno prema [bezbednosnoj politici](SECURITY.md). Za pomoć piši na [kontakt@mekcitac.rs](mailto:kontakt@mekcitac.rs). Za doprinose važi [kodeks ponašanja](CODE_OF_CONDUCT.md).
 
----
+## English
 
-# Contributing to Mek
+If the repository is accessible, look for an existing issue. For a bug, give the version, what happened, and how to repeat it. For a feature request, explain what you want to do. For docs edits, give the page and language.
 
-> **Privacy:** Never post real JMBGs, document numbers, PINs, certificates, photos or scans of documents, unredacted logs, or portal screenshots with real names. This applies to issues, pull requests, tests, and attachments.
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/contributing-flow-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/contributing-flow-en-light.png">
+  <img src="./assets/guidelines/contributing-flow-en-light.png" alt="Proposal, checks, then pull request" width="800">
+</picture>
+</div>
 
-## Reports and proposals
+Send one small change per pull request. List your checks and results, update both languages where present, and use a Conventional Commit prefix such as `docs: ...`. The app supports four locales (`sr-Latn`, `sr-Cyrl`, `en`, `ru`).
 
-- **Bugs:** Check for an existing issue in the relevant repository first. Give reproduction steps, expected and actual behavior, and the version or environment when relevant.
-- **Features:** Describe the problem you want to solve and give a short example of how you would use the feature.
-- **Docs and translations:** Identify the page, section, and language. Update both Serbian and English versions where they exist. Project locales are Serbian Latin (`sr-Latn`), Serbian Cyrillic (`sr-Cyrl`), English (`en`), and Russian (`ru`).
-- **Security:** Report vulnerabilities privately as described in the [security policy](SECURITY.md). Send questions to kontakt@mekcitac.rs.
+Use only fictional data in reports, tests, and screenshots. Use Jovana Jovanović of Karađorđeva 22, Novi Sad for examples. Example JMBGs must fail the mod-11 check-digit test. Omit real document data, PINs, document photos, certificates, screenshots with personal data, and logs with sensitive data.
 
-Use fictional data in examples and tests. When you need a name and address, use Jovana Jovanović (Karađorđeva 22, Novi Sad) or Marko Marković (Kisačka 36, Novi Sad).
-
-## Workflow
-
-Until v1, the app repositories are private. Maintainers review changes before committing directly to `main`. Starting with v1, outside contributors submit changes through pull requests.
-
-Sign every commit and use a Conventional Commit prefix (`feat:`, `fix:`, `docs:`, `chore:`, or `refactor:`). In code, use function doc comments only. Follow the [code of conduct](CODE_OF_CONDUCT.md).
-
-Mek is free software maintained by an individual volunteer and released under the GLWT license without warranty.
+Follow the [security policy](SECURITY.md) to report vulnerabilities privately. For help, email [kontakt@mekcitac.rs](mailto:kontakt@mekcitac.rs). The [code of conduct](CODE_OF_CONDUCT.md) applies to contributions.

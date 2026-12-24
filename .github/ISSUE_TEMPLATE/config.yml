@@ -3,6 +3,6 @@ contact_links:
   - name: Bezbednosni propust / Security vulnerability
     url: https://github.com/mekcitac/.github/blob/main/SECURITY.md
     about: Prijavi propust privatno. / Report vulnerabilities privately.
-  - name: Podrška putem e-pošte / Email support
+  - name: Podrška / Support
     url: https://github.com/mekcitac/.github/blob/main/SUPPORT.md
-    about: Za pitanja piši na kontakt@mekcitac.rs. / Email kontakt@mekcitac.rs for help.
+    about: Za pomoć piši na kontakt@mekcitac.rs. / Email kontakt@mekcitac.rs for help.

@@ -1,281 +1,231 @@
+import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { createServer } from "node:http";
-import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
-import { homedir } from "node:os";
-import { dirname, extname, join, resolve } from "node:path";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { chromium } from "playwright-core";
+import sharp from "sharp";
+import * as art from "./artwork.mjs";
+import { getRelease, renderReadmes } from "./release.mjs";
+import { frameSigningCaptures } from "./signing-frame.mjs";
 
-const GENERATOR_DIR = dirname(fileURLToPath(import.meta.url));
-const DEFAULT_PALETTE = join(GENERATOR_DIR, "palette-tricolor.css");
-const TEMPLATE_PATH = join(GENERATOR_DIR, "template.html");
-const PNG_COMPRESSION_THRESHOLD_BYTES = 300 * 1024;
-
-const MIME_TYPES = {
-  ".css": "text/css; charset=utf-8",
-  ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".png": "image/png",
-  ".svg": "image/svg+xml",
-  ".txt": "text/plain; charset=utf-8",
-  ".woff2": "font/woff2",
+const generator = dirname(fileURLToPath(import.meta.url));
+const profileRepo = resolve(generator, "../..");
+const locales = [["sr", "sr-Latn", ""], ["en", "en", "-en"]];
+const themes = ["light", "dark"];
+const signingCaptures = locales.flatMap(([, locale, suffix]) => themes.map((theme) => ({
+  capture: `03-one_${locale}_${theme}.png`,
+  theme,
+  desktop: `feature-signing${suffix}-${theme}.png`,
+  mobile: `feature-signing${suffix}-mobile-${theme}.png`,
+})));
+const captureStates = {
+  "hero-popover": "04_id_front",
+  "feature-documents": "13_rfzo_back",
+  "feature-privacy": "05_id_back",
 };
 
-/** Parses CLI flags for palette selection, server mode, and output directories. */
 function parseArgs(argv) {
-  const options = {
-    palette: DEFAULT_PALETTE,
-    serve: false,
-    port: 0,
-    outOrg: resolve(GENERATOR_DIR, "..", ".."),
-    outApp: null,
+  const keys = {
+    "--app": "app",
+    "--out-app": "outApp",
+    "--out-org": "outOrg",
+    "--preview-app": "previewApp",
+    "--popover-dir": "popoverDir",
+    "--signing-dir": "signingDir",
+    "--palette": "palette",
   };
-
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    if (arg === "--palette" && argv[i + 1]) {
-      options.palette = resolve(argv[i + 1]);
-      i += 1;
-    } else if (arg === "--serve") {
-      options.serve = true;
-    } else if (arg === "--port" && argv[i + 1]) {
-      options.port = Number(argv[i + 1]);
-      i += 1;
-    } else if (arg === "--out-org" && argv[i + 1]) {
-      options.outOrg = resolve(argv[i + 1]);
-      i += 1;
-    } else if (arg === "--out-app" && argv[i + 1]) {
-      options.outApp = resolve(argv[i + 1]);
-      i += 1;
+  const options = { outOrg: profileRepo, palette: join(generator, "palette-tricolor.css") };
+  for (let index = 0; index < argv.length; index++) {
+    const arg = argv[index];
+    if (arg === "--docs-only") {
+      options.docsOnly = true;
+      continue;
     }
+    const value = argv[++index];
+    if (!keys[arg] || !value || value.startsWith("--")) {
+      throw new Error(`Invalid or incomplete argument: ${arg}`);
+    }
+    options[keys[arg]] = resolve(value);
   }
-
+  if (options.app || options.outApp) {
+    options.app ??= resolve(options.outApp, "../..");
+    options.outApp ??= join(options.app, ".github/assets");
+  }
+  options.previewApp ??= options.app;
   return options;
 }
 
-/** Builds a self-contained HTML response injecting the selected palette CSS. */
-async function buildHtml(palettePath) {
-  const [template, paletteCss] = await Promise.all([
-    readFile(TEMPLATE_PATH, "utf8"),
-    readFile(palettePath, "utf8"),
-  ]);
-  return template.replace("/* PALETTE_CSS */", paletteCss);
+function run(command, args, cwd, environment = process.env) {
+  const child = spawnSync(command, args, { cwd, env: environment, stdio: "inherit" });
+  if (child.error) throw child.error;
+  if (child.status !== 0) throw new Error(`${command} exited with ${child.status ?? child.signal}`);
 }
 
-/** Serves the template, palette CSS, and local font assets over 127.0.0.1. */
-async function startServer(palettePath, port) {
-  const server = createServer(async (req, res) => {
-    try {
-      const reqUrl = new URL(req.url ?? "/", "http://127.0.0.1");
-      if (reqUrl.pathname === "/" || reqUrl.pathname === "/index.html") {
-        const html = await buildHtml(palettePath);
-        res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-        res.end(html);
-        return;
-      }
-
-      if (reqUrl.pathname === "/palette.css") {
-        const css = await readFile(palettePath, "utf8");
-        res.writeHead(200, { "content-type": "text/css; charset=utf-8" });
-        res.end(css);
-        return;
-      }
-
-      const relPath = decodeURIComponent(reqUrl.pathname).replace(/^\/+/, "");
-      const filePath = resolve(GENERATOR_DIR, relPath);
-      if (!filePath.startsWith(GENERATOR_DIR + "/")) {
-        res.writeHead(403);
-        res.end("Forbidden");
-        return;
-      }
-
-      const info = await stat(filePath);
-      if (!info.isFile()) {
-        res.writeHead(404);
-        res.end("Not found");
-        return;
-      }
-
-      const content = await readFile(filePath);
-      const mime = MIME_TYPES[extname(filePath)] ?? "application/octet-stream";
-      res.writeHead(200, { "content-type": mime });
-      res.end(content);
-    } catch (error) {
-      res.writeHead(404);
-      res.end(String(error));
+function captureNative(options, temp) {
+  const { previewApp } = options;
+  let { popoverDir } = options;
+  if (previewApp && !popoverDir) {
+    if (!existsSync(join(previewApp, "build/MekCore.xcframework/Info.plist"))) {
+      run("make", ["xcframework"], previewApp);
     }
-  });
-
-  await new Promise((resolveListen) => {
-    server.listen(port, "127.0.0.1", resolveListen);
-  });
-  const address = server.address();
-  return { server, url: `http://127.0.0.1:${address.port}/` };
+    run("make", ["build-swift-app-tests"], previewApp);
+    const renderer = join(previewApp, "build/swift-app-tests");
+    popoverDir = join(temp, "popover");
+    run(renderer, ["--render-popover", popoverDir], previewApp);
+  }
+  return popoverDir;
 }
 
-/** Resolves a local Chromium executable from env, Playwright default, or cache. */
-async function resolveChromiumExecutable(chromium) {
-  if (process.env.CHROMIUM_PATH && existsSync(process.env.CHROMIUM_PATH)) {
-    return process.env.CHROMIUM_PATH;
+async function writeTargets(buffer, ...paths) {
+  for (const path of paths.filter(Boolean)) {
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, buffer);
   }
+}
 
-  const defaultPath = chromium.executablePath();
-  if (defaultPath && existsSync(defaultPath)) {
-    return defaultPath;
+async function pngFrom(path) {
+  const contents = await readFile(path);
+  const { format } = await sharp(contents).metadata();
+  if (format !== "png") throw new Error(`Expected native PNG: ${path}`);
+  return contents;
+}
+
+async function captureArt(page, template, content, scale = "device") {
+  await page.setContent(template.replace("{{artwork}}", () => content));
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((image) => image.decode()));
+  });
+  const capture = await page.locator(".art").screenshot({ omitBackground: true, scale });
+  return sharp(capture).png({ compressionLevel: 9, adaptiveFiltering: true }).toBuffer();
+}
+
+const asUrl = (bytes, mime) => `data:${mime};base64,${bytes.toString("base64")}`;
+
+async function publishNative(options, popoverDir) {
+  const app = (filename) => options.outApp ? join(options.outApp, filename) : null;
+  const profile = (filename) => join(options.outOrg, "profile/assets", filename);
+  const cached = (filename) => join(profileRepo, "profile/assets", filename);
+  const heroes = new Map();
+  for (const [lang, locale, suffix] of locales) {
+    for (const theme of themes) {
+      for (const [asset, state] of Object.entries(captureStates)) {
+        const filename = `${asset}${suffix}-${theme}.png`;
+        const source = popoverDir
+          ? join(popoverDir, theme, `${locale}_${state}.png`)
+          : cached(filename);
+        const image = await pngFrom(source);
+        const { isOpaque } = await sharp(image).stats();
+        if (isOpaque) throw new Error(`Render a transparent Mek popover: ${source}`);
+        await writeTargets(image, profile(filename), app(filename));
+        if (asset === "hero-popover") heroes.set(`${lang}-${theme}`, image);
+      }
+    }
   }
+  return heroes;
+}
 
-  const cacheRoots = [
-    join(homedir(), "Library/Caches/ms-playwright"),
-    join(homedir(), ".cache/ms-playwright"),
-  ];
-  const relCandidates = [
-    "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
-    "chrome-mac/Chromium.app/Contents/MacOS/Chromium",
-    "chrome-linux/chrome",
-  ];
-
-  for (const root of cacheRoots) {
-    if (!existsSync(root)) {
+async function publishSigning(options) {
+  if (!options.docsOnly && !options.signingDir) {
+    throw new Error("Signing at launch needs native captures from --signing-dir");
+  }
+  for (const { capture, theme, desktop, mobile } of signingCaptures) {
+    const outputs = [desktop, mobile].map((name) => [
+      join(options.outOrg, "profile/assets", name),
+      options.outApp ? join(options.outApp, name) : null,
+    ]);
+    if (options.docsOnly) {
+      for (const path of outputs.flat().filter(Boolean)) {
+        if (!existsSync(path)) throw new Error(`Missing ${path}. Run the full generator with --signing-dir first.`);
+      }
       continue;
     }
-    const entries = (await readdir(root)).filter((name) => name.startsWith("chromium-")).sort().reverse();
-    for (const entry of entries) {
-      for (const rel of relCandidates) {
-        const candidate = join(root, entry, rel);
-        if (existsSync(candidate)) {
-          return candidate;
-        }
-      }
+    const images = await frameSigningCaptures(await pngFrom(join(options.signingDir, capture)), theme);
+    for (const [index, paths] of outputs.entries()) {
+      await writeTargets(images[index], ...paths);
     }
   }
-
-  return undefined;
 }
 
-/** Compresses large PNGs while preserving the alpha channel on rounded artboards. */
-async function optimizePng(rawBuffer, sharp) {
-  if (rawBuffer.length <= PNG_COMPRESSION_THRESHOLD_BYTES) {
-    return rawBuffer;
+async function publishBrand(options, heroes, release) {
+  const org = (filename) => join(options.outOrg, filename);
+  const app = (filename) => options.outApp ? join(options.outApp, filename) : null;
+  const logoFile = options.app ? join(options.app, "apple/IconMaster/mek-app-icon.svg") : join(generator, "mek-app-icon.svg");
+  const [html, palette, font, logoBytes] = await Promise.all([
+    readFile(join(generator, "template.html"), "utf8"),
+    readFile(options.palette, "utf8"),
+    readFile(join(generator, "fonts/Manrope-Variable.woff2")),
+    readFile(logoFile),
+  ]);
+  const logo = asUrl(logoBytes, "image/svg+xml");
+  if (options.app && options.outOrg === profileRepo) {
+    await writeFile(join(generator, "mek-app-icon.svg"), logoBytes);
   }
-  const image = sharp(rawBuffer);
-  const { hasAlpha } = await image.metadata();
-  if (hasAlpha) {
-    return image.png({ adaptiveFiltering: true, compressionLevel: 9 }).toBuffer();
-  }
-  return image
-    .png({
-      palette: true,
-      quality: 92,
-      colours: 256,
-      dither: 0.85,
-      effort: 10,
-      compressionLevel: 9,
-    })
-    .toBuffer();
-}
-
-/** Builds the artboard target matrix for org and optional app output directories. */
-function buildSpecs(options) {
-  const org = (rel) => join(options.outOrg, rel);
-  const app = (name) => (options.outApp ? join(options.outApp, name) : null);
-
-  return [
-    { id: "banner-light", scale: 2, targets: [org("profile/assets/banner-light.png"), app("banner-light.png")] },
-    { id: "banner-dark", scale: 2, targets: [org("profile/assets/banner-dark.png"), app("banner-dark.png")] },
-    { id: "banner-en-light", scale: 2, targets: [app("banner-en-light.png")] },
-    { id: "banner-en-dark", scale: 2, targets: [app("banner-en-dark.png")] },
-    { id: "social-preview", scale: 1, targets: [org("assets/social-preview.png"), app("social-preview.png")] },
-    { id: "org-avatar", scale: 1, targets: [org("assets/org-avatar.png"), app("org-avatar.png")] },
-    { id: "hero-popover-light", scale: 2, targets: [app("hero-popover-light.png")] },
-    { id: "hero-popover-dark", scale: 2, targets: [app("hero-popover-dark.png")] },
-    { id: "feature-portals-light", scale: 2, targets: [org("profile/assets/feature-portals-light.png"), app("feature-portals-light.png")] },
-    { id: "feature-portals-dark", scale: 2, targets: [org("profile/assets/feature-portals-dark.png"), app("feature-portals-dark.png")] },
-    { id: "feature-documents-light", scale: 2, targets: [org("profile/assets/feature-documents-light.png"), app("feature-documents-light.png")] },
-    { id: "feature-documents-dark", scale: 2, targets: [org("profile/assets/feature-documents-dark.png"), app("feature-documents-dark.png")] },
-    { id: "feature-signing-light", scale: 2, targets: [org("profile/assets/feature-signing-light.png"), app("feature-signing-light.png")] },
-    { id: "feature-signing-dark", scale: 2, targets: [org("profile/assets/feature-signing-dark.png"), app("feature-signing-dark.png")] },
-    { id: "feature-privacy-light", scale: 2, targets: [org("profile/assets/feature-privacy-light.png"), app("feature-privacy-light.png")] },
-    { id: "feature-privacy-dark", scale: 2, targets: [org("profile/assets/feature-privacy-dark.png"), app("feature-privacy-dark.png")] },
-    { id: "guide-contributing-light", scale: 2, targets: [org("assets/guidelines/contributing-banner-light.png"), app("contributing-banner-light.png")] },
-    { id: "guide-contributing-dark", scale: 2, targets: [org("assets/guidelines/contributing-banner-dark.png"), app("contributing-banner-dark.png")] },
-    { id: "guide-security-light", scale: 2, targets: [org("assets/guidelines/security-banner-light.png"), app("security-banner-light.png")] },
-    { id: "guide-security-dark", scale: 2, targets: [org("assets/guidelines/security-banner-dark.png"), app("security-banner-dark.png")] },
-    { id: "guide-support-light", scale: 2, targets: [org("assets/guidelines/support-banner-light.png")] },
-    { id: "guide-support-dark", scale: 2, targets: [org("assets/guidelines/support-banner-dark.png")] },
-    { id: "guide-coc-light", scale: 2, targets: [org("assets/guidelines/code-of-conduct-banner-light.png")] },
-    { id: "guide-coc-dark", scale: 2, targets: [org("assets/guidelines/code-of-conduct-banner-dark.png")] },
-    { id: "flow-contributing-org-light", scale: 2, targets: [org("assets/guidelines/contributing-flow-light.png")] },
-    { id: "flow-contributing-org-dark", scale: 2, targets: [org("assets/guidelines/contributing-flow-dark.png")] },
-    { id: "flow-contributing-app-light", scale: 2, targets: [app("contributing-flow-light.png")] },
-    { id: "flow-contributing-app-dark", scale: 2, targets: [app("contributing-flow-dark.png")] },
-    { id: "flow-security-light", scale: 2, targets: [org("assets/guidelines/security-flow-light.png"), app("security-flow-light.png")] },
-    { id: "flow-security-dark", scale: 2, targets: [org("assets/guidelines/security-flow-dark.png"), app("security-flow-dark.png")] },
-    { id: "social-mek", scale: 1, targets: [org("assets/social/mek.png")] },
-    { id: "social-docs", scale: 1, targets: [org("assets/social/docs.png")] },
-    { id: "social-site", scale: 1, targets: [org("assets/social/mekcitac.rs.png")] },
-    { id: "social-org", scale: 1, targets: [org("assets/social/.github.png")] },
-  ];
-}
-
-/** Captures and optimizes every artboard into org and optional app directories. */
-async function renderWithPlaywright(options) {
-  const { chromium } = await import("playwright-core");
-  const sharp = (await import("sharp")).default;
-  const executablePath = await resolveChromiumExecutable(chromium);
-  const { server, url } = await startServer(options.palette, 0);
-  const browser = await chromium.launch({
-    executablePath,
-    args: ["--disable-gpu", "--disable-dev-shm-usage", "--font-render-hinting=none"],
-  });
-
+  const template = html.replace("{{font}}", asUrl(font, "font/woff2")).replace("{{palette}}", () => palette);
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH });
   try {
-    const specs = buildSpecs(options);
-    for (const scale of [1, 2]) {
-      const context = await browser.newContext({
-        viewport: { width: 1440, height: 1000 },
-        deviceScaleFactor: scale,
-      });
-      const page = await context.newPage();
-      await page.goto(url, { waitUntil: "networkidle" });
-      await page.evaluate(() => document.fonts.ready);
-
-      for (const spec of specs.filter((item) => item.scale === scale)) {
-        const targets = spec.targets.filter(Boolean);
-        if (targets.length === 0) {
-          continue;
+    const page = await browser.newPage({ viewport: { width: 1320, height: 700 }, deviceScaleFactor: 2 });
+    const draw = (content, scale) => captureArt(page, template, content, scale);
+    const avatar = await draw(art.avatar(logo), "css");
+    await writeTargets(avatar, org("assets/org-avatar.png"), app("org-avatar.png"));
+    for (const theme of themes) {
+      const divider = `section-divider-${theme}.png`;
+      await writeTargets(await draw(art.sectionDivider(theme)), org(`profile/assets/${divider}`), app(divider));
+      for (const [locale, , suffix] of locales) {
+        const banner = `banner${suffix}-${theme}.png`;
+        await writeTargets(await draw(art.banner(theme, locale, logo)), org(`profile/assets/${banner}`), app(banner));
+        for (const guide of ["contributing", "security"]) {
+          const filename = `${guide}-flow${suffix}-${theme}.png`;
+          await writeTargets(await draw(art.flow(theme, locale, guide)), org(`assets/guidelines/${filename}`), app(filename));
         }
-        const raw = await page.locator(`[data-artboard="${spec.id}"]`).screenshot({
-          type: "png",
-          omitBackground: true,
-          scale: "device",
-        });
-        const buffer = await optimizePng(raw, sharp);
-        for (const target of targets) {
-          await mkdir(dirname(target), { recursive: true });
-          await writeFile(target, buffer);
-        }
-        process.stdout.write(`rendered ${spec.id} @${scale}x (${buffer.length} B) -> ${targets.length} file(s)\n`);
+        const popover = asUrl(heroes.get(`${locale}-${theme}`), "image/png");
+        const social = await draw(art.social(theme, "mek", locale, { logo, popover, launch: release.launch }), "css");
+        const tail = suffix || theme === "dark" ? `${suffix}-${theme}` : "";
+        const filename = `social-preview${tail}.png`;
+        await writeTargets(social, org(`assets/${filename}`), org(`assets/social/mek${tail}.png`), app(filename));
       }
-
-      await context.close();
+      for (const name of ["contributing", "security", "support", "code-of-conduct"]) {
+        const filename = `${name}-banner-${theme}.png`;
+        const appPath = name === "contributing" || name === "security" ? app(filename) : null;
+        await writeTargets(await draw(art.guideline(theme, name, logo)), org(`assets/guidelines/${filename}`), appPath);
+      }
+      for (const [name, base] of [["org", ".github"], ["docs", "docs"], ["site", "mekcitac.rs"]]) {
+        const filename = theme === "light" ? `${base}.png` : `${base}-dark.png`;
+        const image = await draw(art.social(theme, name, "sr", { logo, launch: release.launch }), "css");
+        await writeTargets(image, org(`assets/social/${filename}`));
+      }
     }
   } finally {
     await browser.close();
-    server.close();
   }
 }
 
-/** Runs either the local preview server or the full Playwright render pipeline. */
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  if (options.serve) {
-    const { url } = await startServer(options.palette, options.port);
-    process.stdout.write(`ASSET_SERVER_URL=${url}\n`);
-    return;
+  const release = getRelease();
+  if (release.signing) await publishSigning(options);
+  if (!options.docsOnly) {
+    const temp = await mkdtemp(join(tmpdir(), "mek-github-"));
+    try {
+      const popoverDir = captureNative(options, temp);
+      await publishBrand(options, await publishNative(options, popoverDir), release);
+    } finally {
+      await rm(temp, { recursive: true, force: true });
+    }
   }
-  await renderWithPlaywright(options);
+  await renderReadmes(options, generator, release);
+  if (!release.signing) {
+    for (const { desktop, mobile } of signingCaptures) {
+      await rm(join(options.outOrg, "profile/assets", desktop), { force: true });
+      await rm(join(options.outOrg, "profile/assets", mobile), { force: true });
+    }
+  }
+  process.stdout.write(`Rendered GitHub presence (${release.launch ? "launch" : "now"})\n`);
 }
 
 main().catch((error) => {
-  process.stderr.write(`${error.stack ?? error}\n`);
-  process.exit(1);
+  console.error(error);
+  process.exitCode = 1;
 });

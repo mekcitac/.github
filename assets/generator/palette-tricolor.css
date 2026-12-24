@@ -1,118 +1,20 @@
 :root {
-  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-mac: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Manrope", sans-serif;
-
-  --bg-page: #FFFFFF;
-  --ink: #0F1A2B;
-  --ink-soft: #38485E;
-  --ink-muted: #516075;
-  --hairline: rgba(12, 64, 118, 0.09);
-  --hairline-strong: rgba(12, 64, 118, 0.16);
-
-  --pearl: #FAFCFF;
-  --iris: #1B5591;
-  --iris-deep: #0C4076;
-  --iris-soft: rgba(12, 64, 118, 0.10);
-  --copper: #C8646A;
-  --copper-ink: #9E252B;
-  --copper-soft: rgba(198, 54, 60, 0.10);
-  --gold: #D49E1A;
-  --gold-soft: rgba(212, 158, 26, 0.16);
-  --plum: #162B47;
-  --mint-ink: #0B6A50;
-  --mint-soft: rgba(11, 106, 80, 0.12);
-  --crimson: #A8252B;
-
-  --light-base-a: #FEFCFD;
-  --light-base-b: #F7FAFF;
-  --light-base-c: #FFFDF8;
-  --light-wash-1: rgba(246, 204, 208, 0.88);
-  --light-wash-2: rgba(196, 222, 249, 0.92);
-  --light-wash-3: rgba(214, 232, 252, 0.88);
-  --light-wash-4: rgba(250, 233, 186, 0.68);
-  --light-wash-5: rgba(255, 245, 246, 0.68);
-  --light-surface: #FFFFFF;
-  --light-surface-alt: #F4F6FA;
-  --light-border: rgba(12, 64, 118, 0.13);
-
-  --dark-base-a: #09111F;
-  --dark-base-b: #0E1B31;
-  --dark-base-c: #11192A;
-  --dark-ink: #F3F6FB;
-  --dark-ink-soft: #B4C3D8;
-  --dark-ink-muted: #8FA3BE;
-  --dark-accent: #7AB4EE;
-  --dark-accent-soft: rgba(122, 180, 238, 0.15);
-  --dark-gold: #E6B53A;
-  --dark-gold-soft: rgba(230, 181, 58, 0.16);
-  --dark-wash-1: rgba(168, 37, 43, 0.24);
-  --dark-wash-2: rgba(27, 85, 145, 0.44);
-  --dark-wash-3: rgba(12, 64, 118, 0.38);
-  --dark-wash-4: rgba(212, 158, 26, 0.14);
-  --dark-surface: #131F33;
-  --dark-surface-alt: #182740;
-  --dark-border: rgba(196, 222, 249, 0.15);
-  --dark-mint: #52D19A;
-  --dark-mint-soft: rgba(82, 209, 154, 0.14);
-
-  --wp-1: #BFD9F7;
-  --wp-2: #F6CED3;
-  --wp-3: #D5E6FA;
-  --wp-4: #FAE8B8;
-  --wp-base-a: #DCEBFA;
-  --wp-base-b: #F9E6E8;
-  --wp-base-c: #EDF3FC;
-
-  --tile-stop-1: #F7D4D8;
-  --tile-stop-2: #FAFCFF;
-  --tile-stop-3: #C3DCF6;
-  --tile-rim-1: #FFFFFF;
-  --tile-rim-2: #F3F6FA;
-  --tile-rim-3: #B5C8E0;
-  --tile-rim-4: #7E9EC2;
-
-  --seat-outer-1: #22497A;
-  --seat-outer-2: #112E54;
-  --seat-outer-3: #0A1E3A;
-  --seat-cav-1: #0B1E38;
-  --seat-cav-2: #112B4E;
-  --seat-cav-3: #1A3B66;
-  --seat-lip-1: #071326;
-  --seat-lip-2: #1E416E;
-  --seat-lip-3: #D9B7BE;
-
-  --pad-1: #FFF5D4;
-  --pad-2: #F7D574;
-  --pad-3: #EDB92E;
-  --pad-4: #C9921A;
-  --pad-5: #ECC044;
-  --pad-6: #D49E1A;
-  --pad-center-1: #FFF9E3;
-  --pad-center-2: #F9DD86;
-  --pad-center-3: #F0C142;
-  --pad-center-4: #D19A1E;
-  --pad-center-5: #F2C854;
-  --relief-1: #6B4D18;
-  --relief-2: #48361B;
-  --relief-3: #222E44;
-  --chamfer-1: #FFFDF2;
-  --chamfer-2: #FAE08C;
-  --chamfer-3: #8C6314;
-  --chamfer-4: #F5D376;
-
-  --card-bg-a: #F7FAFE;
-  --card-bg-b: #EDF4FC;
-  --card-bg-c: #E2EEFA;
-  --card-border: rgba(30, 90, 168, 0.24);
-  --card-bloom: rgba(236, 156, 181, 0.28);
-  --card-wave-blue: #4E86C2;
-  --card-wave-rose: #EC9CB5;
-  --card-badge-bg: #1E5AA8;
-
-  --kilim-primary: #0C4076;
-  --kilim-accent: #C6363C;
-  --kilim-dark-primary: #7AB4EE;
-  --kilim-dark-accent: #E6B53A;
+  --kilim-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath fill='%23688db5' fill-rule='evenodd' d='M21 3h6v3h3v3h3v3h3v3h3v3h3v3h3v6h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-6v-3h-3v-3h-3v-3h-3v-3H9v-3H6v-3H3v-6h3v-3h3v-3h3v-3h3V9h3V6h3zM21 6h6v3h3v3h3v3h3v3h3v3h3v6h-3v3h-3v3h-3v3h-3v3h-3v3h-6v-3h-3v-3h-3v-3h-3v-3H9v-3H6v-6h3v-3h3v-3h3v-3h3V9h3z'/%3E%3Cpath fill='%23ce7584' d='M22.5 18h3v3h3v6h-3v3h-3v-3h-3v-6h3z'/%3E%3C/svg%3E");
+  --kilim-divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='10' viewBox='0 0 108 10'%3E%3Cpath fill-rule='evenodd' d='M52 0h4v2h2v2h2v2h-2v2h-2v2h-4V8h-2V6h-2V4h2V2h2zM52 2h4v2h2v2h-2v2h-4V6h-2V4h2z'/%3E%3Cpath d='M53 4h2v2h-2zM43 2h2v2h2v2h-2v2h-2V6h-2V4h2zM63 2h2v2h2v2h-2v2h-2V6h-2V4h2zM27 2h2v2h2v2h-2v2h-2V6h-2V4h2zM79 2h2v2h2v2h-2v2h-2V6h-2V4h2zM34 4h3v2h-3zM71 4h3v2h-3zM16 4h3v2h-3zM89 4h3v2h-3zM5 4h3v2H5zM100 4h3v2h-3z'/%3E%3C/svg%3E");
+}
+.light {
+  --ink: #0f1a2b;
+  --ink-soft: #38485e;
+  --iris: #0c4076;
+  --accent: #9e252b;
+  --stage: radial-gradient(ellipse at 0 0, #f5dce1, transparent 57%),
+           radial-gradient(ellipse at 100% 100%, #d5e5f9, transparent 68%), #f7fafe;
+}
+.dark {
+  --ink: #f3f7ff;
+  --ink-soft: #bbcee6;
+  --iris: #a4cdf5;
+  --accent: #f3a7b3;
+  --stage: radial-gradient(ellipse at 0 0, #492d43, transparent 58%),
+           radial-gradient(ellipse at 100% 100%, #233f64, transparent 69%), #152137;
 }

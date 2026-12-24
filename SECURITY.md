@@ -1,41 +1,39 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/security-banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/security-banner-light.png">
-    <img alt="Mek: Bezbednosna politika / Security policy" src="./assets/guidelines/security-banner-light.png" width="100%">
-  </picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/security-banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/security-banner-light.png">
+  <img src="./assets/guidelines/security-banner-light.png" alt="Mek, pirotski motiv / Mek, a Pirot pattern" width="830">
+</picture>
 </div>
 
 # Bezbednosna politika
 
-Podržano je samo najnovije izdanje.
+**Propust prijavi privatno.** Na kartici **Security** izaberi **Report a vulnerability** ako vidiš tu opciju. Inače piši na [kontakt@mekcitac.rs](mailto:kontakt@mekcitac.rs?subject=%5BSECURITY%5D%20) i započni naslov sa `[SECURITY]`.
 
-**Bezbednosne propuste prijavi privatno. Nikada ih ne objavljuj u javnoj prijavi ili pull request-u.**
+Navedi repozitorijum, verziju ili commit, posledice i kratke korake sa izmišljenim podacima. Izostavi stvarne podatke sa dokumenta, PIN, sertifikate, fotografije, snimke ekrana sa ličnim podacima i logove sa osetljivim podacima. Cilj je odgovor u roku od sedam dana.
 
-1. Ako repozitorijum prikazuje dugme **Report a vulnerability**, koristi ga za privatnu prijavu preko GitHub-a.
-2. Ako dugme nije dostupno, piši na [kontakt@mekcitac.rs](mailto:kontakt@mekcitac.rs?subject=%5BSECURITY%5D%20). Naslov poruke započni sa `[SECURITY]`.
-
+<div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/security-flow-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/security-flow-light.png">
-  <img alt="Tok prijave bezbednosnog propusta: 1. Privatna prijava preko Report a vulnerability na GitHub-u (e-pošta sa [SECURITY] samo ako dugme nije dostupno), 2. Verzija, posledice i koraci sa izmišljenim podacima bez ličnih podataka, 3. Cilj: odgovor u roku od 7 dana / Security reporting flow: 1. Report privately via GitHub Report a vulnerability ([SECURITY] email only if unavailable), 2. Version, impact, and steps using fictional data with no personal data, 3. We aim to reply within 7 days" src="./assets/guidelines/security-flow-light.png" width="100%">
+  <img src="./assets/guidelines/security-flow-light.png" alt="Privatna prijava, pregled, pa odgovor" width="800">
 </picture>
+</div>
 
-Navedi repozitorijum, pogođenu verziju, posledice i kratke korake za ponavljanje problema sa izmišljenim podacima. Izostavi stvarne JMBG-ove, brojeve dokumenata, PIN-ove, sertifikate, fotografije i skenove dokumenata, logove sa osetljivim podacima i snimke ekrana portala sa pravim imenima.
+Bezbednosne ispravke se primenjuju na najnovije izdanje. Operateri državnih portala primaju prijave za svoje sisteme.
 
-Cilj nam je da odgovorimo u roku od 7 dana.
+## English
 
----
+**Report vulnerabilities privately.** In the **Security** tab, choose **Report a vulnerability** if it is available. Otherwise, email [kontakt@mekcitac.rs](mailto:kontakt@mekcitac.rs?subject=%5BSECURITY%5D%20) with the subject prefix `[SECURITY]`.
 
-# Security policy
+Include the repository, version or commit, impact, and short steps using fictional data. Omit real document data, PINs, certificates, photos, screenshots with personal data, and logs with sensitive data. We aim to reply within seven days.
 
-Only the latest release is supported.
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/guidelines/security-flow-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/guidelines/security-flow-en-light.png">
+  <img src="./assets/guidelines/security-flow-en-light.png" alt="Private report, review, then reply" width="800">
+</picture>
+</div>
 
-**Report security vulnerabilities privately. Never post them in a public issue or pull request.**
-
-1. If the repository shows **Report a vulnerability**, use it to submit a private report through GitHub.
-2. If the button is unavailable, email [kontakt@mekcitac.rs](mailto:kontakt@mekcitac.rs?subject=%5BSECURITY%5D%20). Start the subject with `[SECURITY]`.
-
-Include the repository, affected version, impact, and short reproduction steps using fictional data. Omit real JMBGs, document numbers, PINs, certificates, photos and scans of documents, unredacted logs, and portal screenshots with real names.
-
-We aim to reply within 7 days.
+Security fixes apply to the latest release. Government portal operators handle reports about their own systems.
