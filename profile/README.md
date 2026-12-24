@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.png">
-    <img alt="Mek: čitač srpskih čip dokumenata za macOS" src="./assets/banner-light.png" width="100%">
+    <img alt="Mek: Čitač srpskih dokumenata sa čipom za Mac." src="./assets/banner-light.png" width="100%">
   </picture>
 
   <br><br>

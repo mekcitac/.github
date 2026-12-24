@@ -160,6 +160,292 @@
       color: var(--dark-ink-soft);
     }
 
+    .org-banner-subtitle {
+      white-space: nowrap;
+    }
+
+    .org-banner-preview {
+      display: grid;
+      grid-template-columns: 264px 376px;
+      gap: 10px 24px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .org-banner-preview > [data-inject-template] {
+      display: contents;
+    }
+
+    .org-banner-preview .mac-menubar {
+      grid-column: 1 / -1;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1;
+      color: #0F1A2B;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(15, 26, 43, 0.10);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .org-banner-preview .mmb-mek-active {
+      background: rgba(17, 19, 27, 0.14);
+      color: #11131B;
+    }
+
+    .theme-dark .org-banner-preview .mac-menubar {
+      color: #EDF3FA;
+      background: rgba(29, 43, 63, 0.92);
+      border-color: var(--dark-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .theme-dark .org-banner-preview :is(.mmb-app, .mmb-mek-active) {
+      color: #EDF3FA;
+    }
+
+    .theme-dark .org-banner-preview .mmb-mek-active {
+      background: rgba(237, 243, 250, 0.16);
+    }
+
+    .org-login {
+      overflow: hidden;
+      border: 1px solid #FFF;
+      border-radius: 14px;
+      background: #FFF;
+      color: #1D2A5A;
+      box-shadow: 0 12px 28px rgba(15, 26, 43, 0.16);
+    }
+
+    .org-login .eu-chrome {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      height: 32px;
+      background: #F6F7FA;
+    }
+
+    .org-login .eu-dots span {
+      background: rgba(22, 24, 31, 0.16);
+    }
+
+    .org-login .eu-url {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 6px;
+      padding: 2px 10px;
+      font: 500 12px var(--font-mac);
+      color: #4A5368;
+      background: rgba(22, 24, 31, 0.055);
+    }
+
+    .org-login-tabs {
+      display: flex;
+      padding: 0 14px;
+      background: #1F2D5C;
+    }
+
+    .org-login-tabs span {
+      padding: 3px 10px;
+      border-top: 2px solid #C6363C;
+      background: #FFF;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .org-login-body {
+      display: grid;
+      gap: 9px;
+      padding: 11px 14px 14px;
+    }
+
+    .org-login-site {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .org-login-account {
+      padding: 9px 12px;
+      border: 1px solid rgba(31, 45, 92, 0.09);
+      border-radius: 10px;
+      background: #EAF1FC;
+    }
+
+    .org-login-name, .org-login-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+    }
+
+    .org-login-name {
+      font-size: 15px;
+    }
+
+    .org-login-avatar {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #1F2D5C;
+      color: #FFF;
+    }
+
+    .org-login-label {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(29, 42, 90, 0.10);
+      color: #4A5A82;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .org-login-status {
+      font-size: 13.5px;
+      color: var(--mint-ink);
+    }
+
+    .card-read-status {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .card-read-status svg, .card-read-status strong {
+      color: var(--mint-ink);
+    }
+
+    .org-id {
+      position: relative;
+      height: 232px;
+      overflow: hidden;
+      border: 1px solid #C5D8EC;
+      border-radius: 12px;
+      font-family: var(--font-mac);
+      color: #101720;
+      background:
+        radial-gradient(40% 63.4% at 52% 55%, rgba(223, 170, 176, 0.44) 9.4%, rgba(232, 194, 198, 0.34) 55%, transparent 100%),
+        linear-gradient(90deg, transparent 64%, rgba(180, 209, 238, 0.42) 82%, rgba(172, 201, 235, 0.60) 100%),
+        linear-gradient(180deg, rgba(191, 216, 241, 0.65) 0%, rgba(198, 219, 242, 0.25) 14%, transparent 28%),
+        linear-gradient(90deg, rgba(238, 245, 252, 0.70) 0%, transparent 36%),
+        linear-gradient(135deg, #D7E7F7 0%, #EBF3FA 50%, #CFE2F5 100%);
+      box-shadow: 0 10px 24px rgba(15, 26, 43, 0.18);
+    }
+
+    .theme-dark .org-id {
+      border-color: #91AAC9;
+    }
+
+    .org-id-waves {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .org-id-front {
+      position: relative;
+      display: grid;
+      grid-template-columns: 129px 1fr;
+      gap: 5px 13px;
+      padding: 11px 15px 0;
+    }
+
+    .org-id-title {
+      grid-column: 2;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .org-id-title em {
+      font-size: 11.5px;
+      letter-spacing: 0;
+    }
+
+    .org-id-title em, .org-id-label em {
+      color: #425266;
+      font-weight: 500;
+    }
+
+    .org-id-photo {
+      display: block;
+      width: 100px;
+      height: 123px;
+      margin: 1px 0 7px;
+      border: 1px solid #ADB7C2;
+      border-radius: 5px;
+      background: linear-gradient(#EAEDF1, #D2D7DE);
+    }
+
+    .org-id-fields {
+      display: grid;
+      grid-template-columns: 61px 1fr;
+      gap: 1px 8px;
+      align-content: start;
+    }
+
+    .org-id-field {
+      grid-column: 1 / -1;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.05;
+    }
+
+    .org-id-field.is-half {
+      grid-column: auto;
+    }
+
+    .org-id-field > span {
+      display: block;
+    }
+
+    .org-id-label {
+      display: block;
+      color: #1C2733;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.05;
+    }
+
+    .org-id-issuer {
+      font-size: 11px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .org-id-issuer em {
+      display: block;
+    }
+
+    .org-id-field .org-id-masked {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .org-id-masked svg {
+      color: #2F5FA3;
+    }
+
+    .org-id-footer {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 3px 14px;
+      border-top: 1px solid #2F5FA338;
+      background: linear-gradient(#2F5FA31C, #2F5FA31C), rgba(255, 255, 255, 0.68);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
     .banner-right {
       position: relative;
       z-index: 2;
@@ -875,6 +1161,38 @@
       font-size: 11px;
       font-weight: 600;
       color: #38485E;
+    }
+
+    .social-login {
+      position: absolute;
+      top: 24px;
+      left: 12px;
+      width: 184px;
+    }
+
+    .social-login .eu-chrome {
+      grid-template-columns: auto 1fr;
+      column-gap: 5px;
+      padding-inline: 8px;
+    }
+
+    .social-login .org-login-body, .social-login .org-login-account {
+      padding-inline: 8px;
+    }
+
+    .social-login .org-login-name {
+      font-size: 14px;
+    }
+
+    .social-login .org-login-status {
+      font-size: 11.5px;
+    }
+
+    .social-popover {
+      top: 12px;
+      right: 14px;
+      width: 402px;
+      padding-inline: 12px;
     }
 
     .hero-shot {
@@ -1682,23 +2000,9 @@
     }
 
     .site-card-slot {
-      width: 344px;
-      height: 194px;
-      position: relative;
-      margin-top: 2px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .site-card-scale {
-      width: 344px;
-      transform: scale(0.86);
-      transform-origin: top center;
-      border-radius: 13px;
-      box-shadow:
-        0 20px 38px -16px rgba(12, 46, 92, 0.28),
-        0 4px 10px -2px rgba(12, 46, 92, 0.10);
+      width: 376px;
+      display: grid;
+      gap: 8px;
     }
 
     /* Org social preview layout */
@@ -1894,6 +2198,9 @@
         <rect x="0.9" y="2.2" width="16.2" height="13.6" rx="3.3" fill="none" stroke="currentColor" stroke-width="1.45"/>
         <path fill="currentColor" fill-rule="evenodd" d="M7.9 4.2H10.1V5.9H12V7.6H13.6V10.4H12V12.1H10.1V13.8H7.9V12.1H6V10.4H4.4V7.6H6V5.9H7.9ZM9 7.4L10.6 9L9 10.6L7.4 9Z"/>
       </symbol>
+      <symbol id="pirot-star" viewBox="0 0 11 11">
+        <path transform="translate(.5 .5)" fill="currentColor" fill-rule="evenodd" d="M4 0h2v2h2v2h2v2H8v2H6v2H4V8H2V6H0V4h2V2h2zM4 4h2v2H4z"/>
+      </symbol>
       <symbol id="silhouette-avatar" viewBox="0 0 84 98">
         <rect width="84" height="98" rx="3.5" fill="#DCE2EA"/>
         <path d="M7 100 C8 75, 20 67, 33.6 63.7 L33.6 54 L50.4 54 L50.4 63.7 C64 67, 76 75, 77 100 Z" fill="#626A75" fill-opacity="0.62"/>
@@ -1979,6 +2286,150 @@
     </div>
   </template>
 
+  <template id="org-menubar-tpl">
+    <div class="mac-menubar" aria-hidden="true">
+      <div class="mmb-left">
+        <span class="mmb-app">Finder</span>
+        <span>File</span>
+        <span>Edit</span>
+        <span>View</span>
+        <span>Window</span>
+      </div>
+      <div class="mmb-right">
+        <span class="mmb-mek-active">
+          <svg viewBox="6 18 108 84" width="16" height="13" fill="currentColor">
+            <use href="#sofra-sides"/><use href="#sofra-center"/>
+          </svg>
+        </span>
+        <svg viewBox="0 0 24 12" width="21" height="11" fill="currentColor">
+          <rect x=".9" y="1.1" width="19.6" height="9.8" rx="3.1" fill-opacity=".22" stroke="currentColor" stroke-opacity=".45"/>
+          <rect x="2.2" y="2.4" width="14.2" height="7.2" rx="1.9"/>
+          <path d="M21.8 4.1a1.9 1.9 0 0 1 0 3.8z" fill-opacity=".5"/>
+        </svg>
+        <svg viewBox="0 0 18 14" width="15" height="12">
+          <path d="M1.6 4.7C5.8 .9 12.2 .9 16.4 4.7M4.3 7.7C7 5.2 11 5.2 13.7 7.7M6.9 10.4c1.2-1 3-1 4.2 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="9" cy="12.5" r="1.25" fill="currentColor"/>
+        </svg>
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="6.7" cy="6.7" r="4.3"/>
+          <path d="M10.1 10.1l3.7 3.7" stroke-linecap="round"/>
+        </svg>
+        <svg viewBox="0 0 16 14" width="14" height="12" fill="currentColor">
+          <rect x=".9" y="1" width="14.2" height="5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="3.8" cy="3.5" r="1.5"/>
+          <path fill-rule="evenodd" d="M3.4 8h9.2a2.5 2.5 0 0 1 0 5H3.4a2.5 2.5 0 0 1 0-5ZM12.2 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/>
+        </svg>
+        <time datetime="2026-12-21T10:42">pon 21. dec 10:42</time>
+      </div>
+    </div>
+  </template>
+
+  <template id="org-login-tpl">
+    <div class="org-login">
+      <div class="eu-chrome" aria-hidden="true">
+        <span class="eu-dots"><span></span><span></span><span></span></span>
+        <span class="eu-url">
+          <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.15">
+            <rect x="2.5" y="5.5" width="7" height="5" rx="1.2"/>
+            <path d="M4 5.5V4a2 2 0 1 1 4 0v1.5" stroke-linecap="round"/>
+          </svg>
+          euprava.gov.rs
+        </span>
+      </div>
+      <div class="org-login-tabs"><span>Građani</span></div>
+      <div class="org-login-body">
+        <div class="org-login-site">euprava.gov.rs</div>
+        <div class="org-login-account">
+          <div class="org-login-name">
+            <span class="org-login-avatar" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="13" height="13">
+                <circle cx="8" cy="5.7" r="2.6" fill="currentColor"/>
+                <path d="M3.1 13.4c.5-2.6 2.5-4.1 4.9-4.1s4.4 1.5 4.9 4.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </span>
+            Jovana Jovanović
+          </div>
+          <div class="org-login-label">Način prijave</div>
+          <div class="org-login-status">
+            <svg width="13" height="13" aria-hidden="true"><use href="#pirot-star"/></svg>
+            Visok nivo pouzdanosti
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="card-read-status-tpl">
+    <div class="card-read-status">
+      <svg width="13" height="13" aria-hidden="true"><use href="#pirot-star"/></svg>
+      <span>Gemalto USB · <strong>Lična karta očitana</strong></span>
+    </div>
+  </template>
+
+  <template id="org-id-tpl">
+    <div class="org-id">
+      <svg class="org-id-waves" viewBox="0 0 320 202" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-10 .12C108.8 16.28 211.2-7.96 330 8.2v24C211.2 16.04 108.8 40.28-10 24.12Z" fill="#7DAADC" fill-opacity=".20"/>
+        <path d="M-10 27.36C108.8 9.18 211.2 39.48 330 23.32v18C211.2 57.48 108.8 27.18-10 45.36Z" fill="#8CB5E2" fill-opacity=".14"/>
+        <path d="M273-10C241 68.68 295.4 133.32 263.4 212h30C325.4 133.32 271 68.68 303-10Z" fill="#7EAAD9" fill-opacity=".18"/>
+        <path d="M-10 143.56C108.8 123.36 211.2 163.76 330 135.48v28C211.2 191.76 108.8 151.36-10 171.56Z" fill="#D49EA8" fill-opacity=".18"/>
+        <path d="M-10 165.76C108.8 179.9 211.2 149.6 330 165.76v24C211.2 173.6 108.8 203.9-10 189.76Z" fill="#80ACD8" fill-opacity=".20"/>
+      </svg>
+      <div class="org-id-front" lang="sr-Cyrl">
+        <div class="org-id-title">ЛИЧНА КАРТА <em lang="en">/ IDENTITY CARD</em></div>
+        <div>
+          <svg class="org-id-photo" viewBox="0 0 85.12 105.04" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g opacity=".68" fill="#626A75">
+              <path d="M6.81 107.04C8.51 79.83 20.43 71.43 34.05 68.28V57.77H51.07V68.28C64.69 71.43 76.61 79.83 78.31 107.04Z"/>
+              <ellipse cx="42.56" cy="39.92" rx="17.02" ry="22.06"/>
+            </g>
+          </svg>
+          <div class="org-id-issuer">
+            <span class="org-id-label">Документ издаје <em lang="en">Issuing authority</em></span>
+            <strong>ПУ ЗА ГРАД НОВИ САД</strong>
+          </div>
+        </div>
+        <div class="org-id-fields">
+          <div class="org-id-field">
+            <span class="org-id-label">Презиме / <em lang="en">Surname</em></span>
+            <span>ЈОВАНОВИЋ</span>
+          </div>
+          <div class="org-id-field">
+            <span class="org-id-label">Име / <em lang="en">Given name</em></span>
+            <span>ЈОВАНА</span>
+          </div>
+          <div class="org-id-field">
+            <span class="org-id-label">Датум рођења / <em lang="en">Date of birth</em></span>
+            <span class="mono">01.01.1990.</span>
+          </div>
+          <div class="org-id-field is-half">
+            <span class="org-id-label">Пол / <em lang="en">Sex</em></span>
+            <span>Ж</span>
+          </div>
+          <div class="org-id-field is-half">
+            <span class="org-id-label">Рег.бр. / <em lang="en">Reg No</em></span>
+            <span class="org-id-masked mono">
+              ••••••001
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </span>
+          </div>
+          <div class="org-id-field">
+            <span class="org-id-label">Датум издавања / <em lang="en">Issuing date</em></span>
+            <span class="mono">10.12.2024.</span>
+          </div>
+          <div class="org-id-field">
+            <span class="org-id-label">Важи до / <em lang="en">Valid until</em></span>
+            <span class="mono">10.12.2034.</span>
+          </div>
+        </div>
+      </div>
+      <div class="org-id-footer">Informativni prikaz, nije zvaničan dokument</div>
+    </div>
+  </template>
+
   <section class="artboard banner mesh-light" data-artboard="banner-light">
     <div class="kilim-corner"></div>
     <div class="banner-left">
@@ -1986,30 +2437,12 @@
         <svg class="sofra-squircle" width="84" height="84"><use href="#sofra-icon"/></svg>
         <span class="brand-title">Mek</span>
       </div>
-      <p class="banner-subtitle">Čitač srpskih čip dokumenata za macOS.</p>
+      <p class="banner-subtitle org-banner-subtitle">Čitač srpskih dokumenata sa čipom za Mac.</p>
     </div>
-    <div class="banner-right">
-      <div class="banner-menubar-float">
-        <span>Finder</span>
-        <span style="display:flex;align-items:center;gap:9px;">
-          <span class="mmb-active-pill"><svg width="13" height="13"><use href="#mek-menubar-glyph"/></svg>Mek</span>
-          <span class="mono" style="font-size:10px;opacity:.75">10:42</span>
-        </span>
-      </div>
-      <div class="banner-card-float" data-inject-card></div>
-      <div class="banner-eid-float">
-        <div class="eid-head"><span>eid.gov.rs</span><span class="gold-dot"></span></div>
-        <div class="eid-ok">
-          <span class="eid-check">
-            <svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.2 6.2 4.8 8.8 9.8 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          Prijavljeni ste
-        </div>
-        <div>
-          <div class="eid-user">Jovana Jovanović</div>
-          <div class="eid-sub">Lična karta sa čipom</div>
-        </div>
-      </div>
+    <div class="org-banner-preview">
+      <div data-inject-template="org-menubar-tpl"></div>
+      <div data-inject-template="org-login-tpl"></div>
+      <div data-inject-template="org-id-tpl"></div>
     </div>
   </section>
 
@@ -2020,30 +2453,12 @@
         <svg class="sofra-squircle" width="84" height="84"><use href="#sofra-icon"/></svg>
         <span class="brand-title">Mek</span>
       </div>
-      <p class="banner-subtitle">Čitač srpskih čip dokumenata za macOS.</p>
+      <p class="banner-subtitle org-banner-subtitle">Čitač srpskih dokumenata sa čipom za Mac.</p>
     </div>
-    <div class="banner-right">
-      <div class="banner-menubar-float">
-        <span>Finder</span>
-        <span style="display:flex;align-items:center;gap:9px;">
-          <span class="mmb-active-pill"><svg width="13" height="13"><use href="#mek-menubar-glyph"/></svg>Mek</span>
-          <span class="mono" style="font-size:10px;opacity:.75">10:42</span>
-        </span>
-      </div>
-      <div class="banner-card-float" data-inject-card></div>
-      <div class="banner-eid-float">
-        <div class="eid-head"><span>eid.gov.rs</span><span class="gold-dot"></span></div>
-        <div class="eid-ok">
-          <span class="eid-check">
-            <svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.2 6.2 4.8 8.8 9.8 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          Prijavljeni ste
-        </div>
-        <div>
-          <div class="eid-user">Jovana Jovanović</div>
-          <div class="eid-sub">Lična karta sa čipom</div>
-        </div>
-      </div>
+    <div class="org-banner-preview">
+      <div data-inject-template="org-menubar-tpl"></div>
+      <div data-inject-template="org-login-tpl"></div>
+      <div data-inject-template="org-id-tpl"></div>
     </div>
   </section>
 
@@ -2143,40 +2558,16 @@
         </div>
       </div>
       <div class="desktop-body">
-        <div class="eu-window" style="width:270px;left:16px;top:24px;">
-          <div class="eu-chrome" style="justify-content:flex-start;gap:12px;">
-            <span class="eu-dots"><span></span><span></span><span></span></span>
-            <span class="eu-url">eid.gov.rs</span>
-          </div>
-          <div class="eu-body">
-            <span class="eu-kicker">Portal eUprava</span>
-            <span class="eu-status-badge">
-              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2 4.7 8.8 10 3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Prijavljeni ste
-            </span>
-            <div class="eu-user-row">
-              <span class="eu-user-avatar">JJ</span>
-              <div>
-                <div class="f-title" style="color:#0F1A2B">Jovana Jovanović</div>
-                <div class="f-muted" style="color:#516075">Lična karta sa čipom</div>
-              </div>
-            </div>
-            <div class="eu-skeleton" style="width:82%"></div>
-            <div class="eu-skeleton" style="width:62%"></div>
-          </div>
-        </div>
-        <div class="mek-popover" style="right:14px;top:12px;">
+        <div class="social-login" data-inject-template="org-login-tpl"></div>
+        <div class="mek-popover social-popover">
           <div class="mp-header">
-            <div class="mp-status-wrap">
-              <span class="mp-led"></span>
-              <div>
-                <div class="mp-status-title">Lična karta</div>
-                <div class="mp-status-sub">USB čitač · Podaci pročitani</div>
-              </div>
+            <div>
+              <div class="mp-status-title">Lična karta</div>
+              <div data-inject-template="card-read-status-tpl"></div>
             </div>
             <span class="mp-wordmark">Mek</span>
           </div>
-          <div data-inject-card></div>
+          <div data-inject-template="org-id-tpl"></div>
           <div class="mp-actions">
             <span class="mp-btn">JMBG</span>
             <span class="mp-btn">Adresa</span>
@@ -3089,7 +3480,7 @@
         <span class="social-repo-label mono"><span class="gold-dot"></span>mekcitac/mek</span>
       </div>
       <h1 class="social-title">Čitač dokumenata sa čipom za Mac.</h1>
-      <p class="social-lead">Otvoren macOS čitač srpskih čip dokumenata. Rust jezgro, SwiftUI aplikacija i CryptoTokenKit ekstenzija.</p>
+      <p class="social-lead">Otvoren macOS čitač srpskih dokumenata sa čipom. Rust jezgro, SwiftUI aplikacija i CryptoTokenKit ekstenzija.</p>
       <div class="social-meta">
         <span class="social-domain mono">mekcitac.rs</span>
         <span class="social-slogan">Jer nije Čelik.</span>
@@ -3202,7 +3593,8 @@
           <div class="site-hero">
             <h2 class="site-h1">Čitač dokumenata sa čipom.</h2>
             <div class="site-card-slot">
-              <div class="site-card-scale" data-inject-card></div>
+              <div data-inject-template="card-read-status-tpl"></div>
+              <div data-inject-template="org-id-tpl"></div>
             </div>
           </div>
         </div>
@@ -3290,6 +3682,11 @@
   </section>
 
   <script>
+    for (const slot of document.querySelectorAll("[data-inject-template]")) {
+      const template = document.getElementById(slot.dataset.injectTemplate);
+      slot.appendChild(template.content.cloneNode(true));
+    }
+
     const cardTemplate = document.getElementById("card-tpl");
     for (const slot of document.querySelectorAll("[data-inject-card]")) {
       slot.appendChild(cardTemplate.content.cloneNode(true));
